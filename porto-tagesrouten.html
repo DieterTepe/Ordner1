@@ -48,6 +48,11 @@ section.box h2{margin-top:0;font-size:1.15rem}
 .box li{margin:3px 0}
 .chk label{display:block;padding:5px 0;cursor:pointer;font-size:.9rem;border-bottom:1px dashed var(--line)}
 .note{font-size:.8rem;color:var(--muted)}
+.links{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px}
+.links a{font-size:.75rem;text-decoration:none;background:#eef3f8;border:1px solid #d6e2ee;padding:1px 7px;border-radius:9px;white-space:nowrap}
+.links a:hover{background:#dbe8f5}
+.linklist{columns:2 260px;font-size:.88rem}
+.linklist a{display:block;padding:3px 0}
 a{color:var(--accent)}
 @media (max-width:680px){
  table,thead,tbody,tr,td,th{display:block}
@@ -134,6 +139,41 @@ a{color:var(--accent)}
   <li><b>Consoada (24.)</b>: Bacalhau cozido com todos, im Norden oft mit Polvo · <b>25.</b>: Roupa velha</li>
   <li>Dazu ein <b>10 Year Old Tawny</b> – die portuensische Kombination</li>
  </ul>
+</section>
+
+<section class="box">
+ <h2>🌐 Weiterführende Links</h2>
+ <div class="linklist">
+  <b>Weihnachten in Porto</b>
+  <a href="https://agendaculturalporto.org/natal-no-porto-2026-tera-concertos-gratis-nos-aliados-e-pista-de-gelo-na-boavista/" target="_blank">Weihnachtsprogramm Porto 2026 (Agenda Cultural)</a>
+  <a href="https://www.visitportugal.com/en/node/283487" target="_blank">Christmas in Porto 2026 (Visit Portugal)</a>
+  <a href="https://www.timeout.pt/porto/pt/musica/spiritus-natalis-1" target="_blank">Spiritus Natalis (Time Out)</a>
+  <a href="https://www.visitportugal.com/en/node/525929" target="_blank">Weihnachtsmarkt Mercado Ferreira Borges</a>
+  <a href="https://www.timeout.pt/porto/pt/compras/sitios-para-comprar-bolo-rei-no-porto" target="_blank">Wo man Bolo-Rei kauft (Time Out)</a>
+  <a href="https://newinporto.nit.pt/comida/quinta-20h15os-leitores-da-nip-decidiram-melhor-bolo-rei-do-porto" target="_blank">Bester Bolo-Rei Portos (New in Porto)</a>
+  <b>Sehenswürdigkeiten & Tickets</b>
+  <a href="https://www.torredosclerigos.pt/en/" target="_blank">Torre & Igreja dos Clérigos</a>
+  <a href="https://www.livrarialello.pt/" target="_blank">Livraria Lello</a>
+  <a href="https://www.taylor.pt/en/visit-taylors/port-cellars" target="_blank">Taylor's Port Cellars</a>
+  <a href="https://wow.pt/" target="_blank">WOW – World of Wine</a>
+  <a href="https://www.palaciodabolsa.com/" target="_blank">Palácio da Bolsa</a>
+  <a href="https://mercadobolhao.pt/" target="_blank">Mercado do Bolhão</a>
+  <a href="https://www.cafemajestic.com/en/Majestic-Cafe/Menus.aspx" target="_blank">Café Majestic</a>
+  <a href="https://casadamusica.com/" target="_blank">Casa da Música – Programm</a>
+  <b>Fado</b>
+  <a href="https://casadamariquinhas.pt/en/" target="_blank">Casa da Mariquinhas</a>
+  <a href="https://www.ofado.com/" target="_blank">O Fado</a>
+  <a href="https://oportofado.com/en/live-fado/fado-concerts/ideal-clube-de-fado/" target="_blank">Ideal Clube de Fado (Konzert, auch sonntags)</a>
+  <b>Ausflüge & Verkehr</b>
+  <a href="https://www.cp.pt/" target="_blank">CP – Zugfahrpläne (Douro, Guimarães)</a>
+  <a href="https://www.visitportugal.com/en/node/403613" target="_blank">Quinta do Bomfim (Pinhão)</a>
+  <a href="https://aromariadeportugal.pt/l/mercado-de-natal-de-guimaraes/" target="_blank">Weihnachtsmarkt Guimarães</a>
+  <a href="https://www.douroazul.com/" target="_blank">Douro Azul – Bootsfahrten</a>
+  <a href="https://www.uber.com/pt/pt-pt/" target="_blank">Uber</a>
+  <a href="https://bolt.eu/pt-pt/cities/porto/" target="_blank">Bolt Porto</a>
+  <a href="https://www.ipma.pt/en/" target="_blank">Wetter – IPMA</a>
+ </div>
+ <p class="note">Jede Station hat zusätzlich einen 📍 Karte-Link zu Google Maps.</p>
 </section>
 
 <p class="note">Stand: 27.11.2026. Bitte Öffnungszeiten an den Feiertagen 1–2 Tage vorher kurz bestätigen. Bestätigt für 2026: Spiritus Natalis (Termine & Preis), Lello-Preis, Taylor's am 24.12. (10–17 Uhr), WOW-Weihnachtsprogramm, Weihnachtsmarkt Ferreira Borges, Weihnachtsmarkt Guimarães.</p>
@@ -291,6 +331,45 @@ const DAYS=[
   ]}
 ];
 
+// Weiterführende Links je Station (Stichwort im Stationsnamen → Links)
+const LINKS=[
+ [/Confeitaria do Bolhão/,[['Infos (Time Out: Bolo-Rei in Porto)','https://www.timeout.pt/porto/pt/compras/sitios-para-comprar-bolo-rei-no-porto']]],
+ [/Mercado do Bolhão/,[['Website','https://mercadobolhao.pt/']]],
+ [/São Bento/,[['Visit Porto','https://visitporto.travel/']]],
+ [/Sé do Porto|Messe in der Sé|Missa do Galo/,[['Diözese Porto (Messzeiten)','https://www.diocese-porto.pt/']]],
+ [/Casa Guedes/,[['Website','https://casaguedes.pt/']]],
+ [/Taylor/,[['Website & Tickets','https://www.taylor.pt/en/visit-taylors/port-cellars'],['Tickets kaufen','https://www.taylor.pt/en/visit-taylors/book-your-tickets']]],
+ [/WOW/,[['Website WOW','https://wow.pt/'],['Natal no WOW (NiT)','https://www.nit.pt/fora-de-casa/na-cidade/o-natal-esta-a-chegar-ao-wow-com-mais-de-sete-quilometros-de-luzes-a-entrada-e-livre']]],
+ [/Casa Virtude/,[['Website','https://casavirtude.pt/']]],
+ [/Flor dos Congregados/,[['Website','http://www.flordoscongregados.pt/']]],
+ [/Lello/,[['Website & Tickets','https://www.livrarialello.pt/']]],
+ [/Clérigos(?!.*Spiritus)/,[['Website & Tickets','https://www.torredosclerigos.pt/en/'],['Ticketpreise','https://www.torredosclerigos.pt/en/ticket-office/']]],
+ [/Spiritus Natalis/,[['Event (Time Out)','https://www.timeout.pt/porto/pt/musica/spiritus-natalis-1'],['Tickets Clérigos','https://www.torredosclerigos.pt/en/ticket-office/']]],
+ [/Ferreira Borges/,[['Weihnachtsmarkt (Visit Portugal)','https://www.visitportugal.com/en/node/525929']]],
+ [/Palácio da Bolsa/,[['Website','https://www.palaciodabolsa.com/']]],
+ [/Majestic/,[['Website & Karte','https://www.cafemajestic.com/en/Majestic-Cafe/Menus.aspx']]],
+ [/Taberna dos Mercadores/,[['Time Out','https://www.timeout.com/porto/restaurants/taberna-dos-mercadores']]],
+ [/6 Brücken/,[['Douro Azul','https://www.douroazul.com/']]],
+ [/Casa da Mariquinhas/,[['Website','https://casadamariquinhas.pt/en/'],['Infos (Oporto Fado)','https://oportofado.com/en/live-fado/fado-and-dinner/fado-houses/casa-da-mariquinhas/']]],
+ [/O Fado/,[['Website O Fado','https://www.ofado.com/']]],
+ [/Casa da Música/,[['Programm','https://casadamusica.com/']]],
+ [/CP-Regionalzug|Zug zurück|Zug ab/,[['Fahrplan CP','https://www.cp.pt/']]],
+ [/Quinta do Bomfim/,[['Visit Portugal','https://www.visitportugal.com/en/node/403613']]],
+ [/Weihnachtsmarkt Jardim da Alameda/,[['Weihnachtsmarkt Guimarães','https://aromariadeportugal.pt/l/mercado-de-natal-de-guimaraes/']]],
+ [/Guimarães|Castelo de Guimarães|Paço dos Duques/,[['Visit Portugal','https://www.visitportugal.com/']]],
+ [/Cantina 32/,[['Visit Porto','https://visitporto.travel/']]],
+ [/Uber/,[['Uber','https://www.uber.com/pt/pt-pt/'],['Bolt','https://bolt.eu/pt-pt/cities/porto/']]]
+];
+function linksFor(s){
+  const out=[];const seen=new Set();
+  LINKS.forEach(([re,arr])=>{ if(re.test(s.n)) arr.forEach(([l,u])=>{ if(!seen.has(u)){seen.add(u);out.push(`<a href="${u}" target="_blank" rel="noopener">🔗 ${l}</a>`);} }); });
+  if(!s.ride && s.a!==undefined || (!s.ride && /Jardim|Passeio|Promenade|Miradouro|Foz|Carmo|Palácio de Cristal|Bombarda|Batalha|Aliados|Ribeira|Gaia|Pinhão/.test(s.n))){
+    const q=encodeURIComponent((s.n.replace(/^[^A-Za-zÀ-ÿ]+/,'').replace(/\(.*?\)/g,'')+' '+(s.a||'')+' Porto').replace(/ · .*$/,''));
+    out.push(`<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">📍 Karte</a>`);
+  }
+  return out.length?`<div class="links">${out.join('')}</div>`:'';
+}
+
 let cur={d:0,r:0};
 function render(){
   const D=DAYS[cur.d], R=D.routes[cur.r];
@@ -301,7 +380,7 @@ function render(){
     const cls=s.ride?'ride':(s.dinner?'dinner':'');
     const name=(s.ride?'🚕 ':'')+`<b>${s.n}</b>`+(s.a?`<div class="addr">${s.a}</div>`:'');
     const res=s.r?`<span class="res">📞 ${s.r[0].startsWith('+')?tel(s.r[0]):s.r[0]} – ${s.r[1]}</span>`:'';
-    return `<tr class="${cls}"><td class="t">${s.t}</td><td data-l="Station">${name}</td><td data-l="Öffnung">${s.o||'–'}${b(s.ot)}</td><td data-l="Kosten">${s.c||'–'}${b(s.ct)}</td><td data-l="Hinweis">${s.h||''}${res}</td></tr>`;
+    return `<tr class="${cls}"><td class="t">${s.t}</td><td data-l="Station">${name}</td><td data-l="Öffnung">${s.o||'–'}${b(s.ot)}</td><td data-l="Kosten">${s.c||'–'}${b(s.ct)}</td><td data-l="Hinweis">${s.h||''}${res}${linksFor(s)}</td></tr>`;
   }).join('');
   document.getElementById('route').innerHTML=`<div class="route"><h3>${R.title}</h3><div>${R.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
   <table><thead><tr><th>Zeit</th><th>Station</th><th>Öffnung</th><th>Kosten / Eintritt</th><th>Hinweis & Reservierung</th></tr></thead><tbody>${rows}</tbody></table>
