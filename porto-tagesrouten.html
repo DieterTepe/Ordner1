@@ -48,6 +48,34 @@ section.box h2{margin-top:0;font-size:1.15rem}
 .box li{margin:3px 0}
 .chk label{display:block;padding:5px 0;cursor:pointer;font-size:.9rem;border-bottom:1px dashed var(--line)}
 .note{font-size:.8rem;color:var(--muted)}
+/* Ausklappbare Info-Panels */
+details.panel{background:var(--card);border-radius:12px;margin:12px 0;box-shadow:0 2px 6px rgba(0,0,0,.08);overflow:hidden;border:2px solid var(--gold)}
+details.panel.travel{border-color:var(--accent)}
+details.panel summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem;background:linear-gradient(90deg,#fff8e6,#fff);user-select:none}
+details.panel.travel summary{background:linear-gradient(90deg,#eaf1f8,#fff)}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary .ico{font-size:1.5rem}
+details.panel summary .txt{flex:1}
+details.panel summary .txt small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+details.panel summary .tap{font-size:.75rem;font-weight:600;color:var(--gold);white-space:nowrap}
+details.panel.travel summary .tap{color:var(--accent)}
+.chev{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;animation:bob 1.4s ease-in-out infinite;transition:transform .35s ease;box-shadow:0 0 0 0 rgba(184,134,43,.6)}
+details.panel.travel .chev{background:var(--accent);box-shadow:0 0 0 0 rgba(31,78,121,.6)}
+@keyframes bob{0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(184,134,43,.5)}50%{transform:translateY(4px);box-shadow:0 0 0 8px rgba(184,134,43,0)}}
+details.panel[open] .chev{animation:none;transform:rotate(180deg)}
+details.panel[open] .tap{visibility:hidden}
+details.panel .inner{padding:4px 16px 16px;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fffdf8}
+.rcard h3{margin:0 0 2px;font-size:1.05rem}
+.rcard .when{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.8rem;padding:2px 9px;border-radius:10px;margin:4px 0 8px}
+.rcard p{margin:6px 0;font-size:.9rem}
+.rcard ul{margin:4px 0 6px;padding-left:20px;font-size:.88rem}
+.rcard .meta{font-size:.86rem;display:grid;grid-template-columns:120px 1fr;gap:3px 8px;margin-top:6px}
+.rcard .meta b{color:var(--muted);font-weight:600}
+.leg{border-left:4px solid var(--accent);background:#f7f9fc;border-radius:6px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+.leg h4{margin:0 0 4px;font-size:.98rem}
+.leg .row{display:flex;flex-wrap:wrap;gap:6px 14px;margin:3px 0}
 .links{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px}
 .links a{font-size:.75rem;text-decoration:none;background:#eef3f8;border:1px solid #d6e2ee;padding:1px 7px;border-radius:9px;white-space:nowrap}
 .links a:hover{background:#dbe8f5}
@@ -67,15 +95,135 @@ a{color:var(--accent)}
 <body>
 <header>
  <h1>🎄 Porto – Finaler Plan 24. bis 26. Dezember 2026</h1>
- <p>Unterkunft Rua das Flores · zu Fuß + Uber/Bolt · je Tag 3 Routen zur Auswahl</p>
+ <p>Unterkunft Rua das Flores 45 · zu Fuß + Uber/Bolt · je Tag 3 Routen zur Auswahl</p>
 </header>
 <div class="wrap">
 
-<div class="fixed">
- <b>🍽️ Fest gebucht:</b><br>
- <b>24.12., 19:00 – Casa Virtude</b>, Passeio das Virtudes 33 · <a href="tel:+351910049283">+351 910 049 283</a> (auch WhatsApp)<br>
- <b>25.12., 19:00 – Flor dos Congregados</b>, Travessa dos Congregados 11 · <a href="tel:+351222002822">+351 22 200 2822</a> · flordoscongregados@gmail.com
-</div>
+<!-- ===== Panel 1: Essen gebucht ===== -->
+<details class="panel">
+ <summary>
+  <span class="ico">🍽️</span>
+  <span class="txt">Essen gebucht<small>24.12. 19:00 Casa Virtude · 25.12. 18:30 Taberna dos Carris</small></span>
+  <span class="tap">Antippen</span>
+  <span class="chev">▼</span>
+ </summary>
+ <div class="inner">
+
+  <div class="rcard">
+   <h3>🎄 Casa Virtude – Heiligabend</h3>
+   <span class="when">Do 24.12. · 19:00 Uhr · gebucht</span>
+   <p>Ein romantisches, familiär geführtes Restaurant direkt an der Panoramaterrasse <b>Passeio das Virtudes</b>. Steinwände, warmes Licht und Holztische, aus dem Obergeschoss blickt man über die Dächer von Miragaia, den Douro und die beleuchteten Portweinkeller in Gaia. Die Küche ist traditionell portugiesisch mit Schwerpunkt auf Fisch und Meeresfrüchten.</p>
+   <b style="font-size:.9rem">Besondere Gerichte & Empfehlungen:</b>
+   <ul>
+    <li><b>Polvo Assado Gratinado</b> – im Ofen überbackener Oktopus mit Azoren-Käse und Kartoffelstampf (ca. 27 €)</li>
+    <li><b>Bochecha de Porco Preto</b> – geschmorte Bäckchen vom Iberischen Schwein (ca. 22 €)</li>
+    <li><b>Arroz Caldoso do Mar</b> – saftiger Meeresfrüchte-Reis, ideal zum Teilen</li>
+    <li>Als Vorspeise: <b>Croquetes de Alheira</b> und eine <b>Caldo Verde</b></li>
+    <li>💡 Fragt nach einem <b>Consoada-Menü bzw. Bacalhau</b> – das ist das traditionelle Heiligabend-Essen in Portugal.</li>
+    <li>💡 Gegen 17:10 ist Sonnenuntergang am Passeio – wer früher kommt, genießt die Aussicht vorher. Fragt nach einem Tisch oben mit Blick.</li>
+   </ul>
+   <div class="meta">
+    <b>Preis</b><span>ca. 35–45 € p. P. inkl. Getränk</span>
+    <b>Adresse</b><span>Passeio das Virtudes 33, 4050-629 Porto</span>
+    <b>Weg</b><span>ca. 12–15 Min. zu Fuß bergauf (Miragaia) · am Heiligabend nicht auf Uber verlassen</span>
+    <b>Telefon</b><span><a href="tel:+351910049283">+351 910 049 283</a> (auch WhatsApp)</span>
+    <b>Gut zu wissen</b><span>Zwei Etagen, kaum vegane Optionen, kein Lift. Im Dezember 2025 gab es teils Kritik an kleinen Portionen – ggf. eine Vorspeise mehr bestellen.</span>
+   </div>
+   <div class="links">
+    <a href="https://www.google.com/maps/dir/?api=1&origin=Rua+das+Flores+45,+4050-050+Porto&destination=Casa+Virtude,+Passeio+das+Virtudes+33,+Porto&travelmode=walking" target="_blank" rel="noopener">🗺️ Fußweg ab Unterkunft</a>
+    <a href="https://casavirtude.pt/" target="_blank" rel="noopener">🔗 Website</a>
+    <a href="https://www.thefork.pt/restaurante/casa-virtude-r66815" target="_blank" rel="noopener">🔗 TheFork</a>
+    <a href="https://www.tripadvisor.com/Restaurant_Review-g189180-d4811841-Reviews-Casa_Virtude-Porto_Porto_District_Northern_Portugal.html" target="_blank" rel="noopener">🔗 Tripadvisor</a>
+   </div>
+  </div>
+
+  <div class="rcard">
+   <h3>✨ Taberna dos Carris – 1. Weihnachtstag</h3>
+   <span class="when">Fr 25.12. · 18:30 Uhr · gebucht</span>
+   <p>Eine rustikale, gemütliche Taverne in der <b>Ribeira</b>, nur ein paar Schritte vom Douro entfernt (Tram-Haltestelle Infante direkt davor). Gelbe Polsterbänke, Holztische und eine lebhafte, herzliche Atmosphäre. Gekocht wird klassisch portugiesisch: Bacalhau, Oktopus, frischer Fisch und deftige nordportugiesische Gerichte – mit klaren, fairen Preisen. Ideal für den Weihnachtsabend, wenn sonst fast alles geschlossen hat.</p>
+   <b style="font-size:.9rem">Besondere Gerichte & Empfehlungen (Karte 2025):</b>
+   <ul>
+    <li><b>Polvo à lagareiro</b> – Oktopus vom Grill mit Knoblauch-Olivenöl und Ofenkartoffeln (26 €) – der Klassiker</li>
+    <li><b>Lombo de bacalhau com broa</b> – Kabeljau-Rücken mit Maisbrot-Kruste (20 €) – passt perfekt zum Weihnachtstag</li>
+    <li><b>Arroz de pato</b> – Entenreis aus dem Ofen, typisch für den Norden (22 €)</li>
+    <li><b>Rinderbäckchen</b> (21 €) · <b>Dorade/Wolfsbarsch</b> (23 €) · <b>Sardinen</b> (18 €)</li>
+    <li>Zum Teilen vorweg: <b>Bacalhau à brás</b> (9 €)</li>
+    <li>💡 Fragt nach dem <b>„Christmas Menu '26“</b> – auf TheFork wird ein Weihnachtsmenü angeboten.</li>
+    <li>💡 Danach ein Spaziergang am fast menschenleeren Cais da Ribeira mit Blick auf die beleuchtete Brücke.</li>
+   </ul>
+   <div class="meta">
+    <b>Preis</b><span>ca. 25–30 € p. P. (Hauptgericht + Getränk) <span class="b est">geschätzt</span></span>
+    <b>Adresse</b><span>R. Nova da Alfândega 12, 4050-430 Porto</span>
+    <b>Weg</b><span>ca. 6–8 Min. zu Fuß über den Largo de São Domingos</span>
+    <b>Telefon</b><span>keine verifizierte Nummer – Kontakt über eure TheFork-Buchung bzw. Buchungsbestätigung <span class="b chk">unbestätigt</span></span>
+    <b>Bewertungen</b><span>Google 4,7/5 (ca. 690) · TheFork 8,5/10</span>
+   </div>
+   <div class="links">
+    <a href="https://maps.app.goo.gl/6ycmTiZc1PvkusuG9" target="_blank" rel="noopener">🗺️ Eure Route</a>
+    <a href="https://www.thefork.com/restaurant/taberna-dos-carris-r829482" target="_blank" rel="noopener">🔗 TheFork</a>
+    <a href="https://www.thefork.pt/restaurante/taberna-dos-carris-r829482/menu" target="_blank" rel="noopener">🔗 Speisekarte</a>
+    <a href="https://www.tripadvisor.com/Restaurant_Review-g189180-d28045794-Reviews-Taberna_Dos_Carris-Porto_Porto_District_Northern_Portugal.html" target="_blank" rel="noopener">🔗 Tripadvisor</a>
+   </div>
+  </div>
+  <p class="note">Flor dos Congregados wurde storniert (am 25.12. geschlossen) und durch Taberna dos Carris ersetzt.</p>
+ </div>
+</details>
+
+<!-- ===== Panel 2: Anreise & Reiseinfos ===== -->
+<details class="panel travel">
+ <summary>
+  <span class="ico">🚌</span>
+  <span class="txt">Anreise, Rückfahrt & Unterkunft<small>Flixbus 23.12. hin · 28.12. zurück · Uber/Bolt-Preise</small></span>
+  <span class="tap">Antippen</span>
+  <span class="chev">▼</span>
+ </summary>
+ <div class="inner">
+
+  <div class="leg">
+   <h4>🏠 Unterkunft</h4>
+   <div><b>Rua das Flores 45, 1º Esquerdo Traseiras</b>, 4050-050 Porto</div>
+   <div class="note">1. Stock links, hinterer Teil (Traseiras) · mitten in der Altstadt, 3 Min. vom Bahnhof São Bento</div>
+   <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Rua+das+Flores+45,+4050-050+Porto" target="_blank" rel="noopener">📍 Karte</a></div>
+  </div>
+
+  <div class="leg">
+   <h4>➡️ Hinfahrt – Mittwoch, 23.12.</h4>
+   <div class="row"><span>🚕 <b>vorher:</b> Uber/Bolt Porches → Flixbus-Haltestelle Armação de Pêra</span><span>ca. 3–4 km · 6–8 Min. · ca. 5–8 € <span class="b est">geschätzt</span></span></div>
+   <div class="row"><span>🚌 <b>08:30 Flixbus</b> ab Armação de Pêra (Via Dorsal, N269-1)</span><span>→ <b>15:45</b> Porto TIC Campanhã</span></div>
+   <div class="row"><span>🚕 <b>danach:</b> Uber/Bolt TIC Campanhã → Rua das Flores 45</span><span>ca. 4–5 km · 12–18 Min. · ca. 6–10 € <span class="b est">geschätzt</span></span></div>
+   <div class="note">15 Min. vor Abfahrt an der Haltestelle sein. ⚠️ In eurem Kalender steht für diese Fahrt 09:00–16:15 Uhr – bitte die Zeiten auf dem Flixbus-Ticket kurz prüfen.</div>
+   <div class="links">
+    <a href="https://www.google.com/maps/dir/?api=1&origin=Porches,+Portugal&destination=Via+Dorsal+de+Arma%C3%A7%C3%A3o+de+P%C3%AAra,+N269-1,+8365-130+Arma%C3%A7%C3%A3o+de+P%C3%AAra&travelmode=driving" target="_blank" rel="noopener">🗺️ Porches → Haltestelle</a>
+    <a href="https://www.google.com/maps/dir/?api=1&origin=Terminal+Intermodal+de+Campanh%C3%A3,+R.+de+Bonj%C3%B3ia+691,+Porto&destination=Rua+das+Flores+45,+4050-050+Porto&travelmode=driving" target="_blank" rel="noopener">🗺️ Campanhã → Unterkunft</a>
+    <a href="https://www.flixbus.pt/" target="_blank" rel="noopener">🔗 Flixbus</a>
+   </div>
+  </div>
+
+  <div class="leg">
+   <h4>⬅️ Rückfahrt – Montag, 28.12.</h4>
+   <div class="row"><span>🚕 <b>ca. 08:15</b> Uber/Bolt Rua das Flores 45 → TIC Campanhã</span><span>ca. 4–5 km · 12–18 Min. · ca. 6–10 € <span class="b est">geschätzt</span></span></div>
+   <div class="row"><span>🚌 <b>09:00 Flixbus</b> ab Porto TIC Campanhã (R. de Bonjóia 691)</span><span>→ ca. 15:50 Armação de Pêra (laut eurem Kalender)</span></div>
+   <div class="row"><span>🚕 <b>danach:</b> Uber/Bolt Armação de Pêra → Porches</span><span>ca. 5–8 € <span class="b est">geschätzt</span></span></div>
+   <div class="note">Uber am Vorabend schon in der App prüfen und morgens früh bestellen – Montagmorgen gibt es Berufsverkehr. 15 Min. vor Abfahrt am Bus sein.</div>
+   <div class="links">
+    <a href="https://www.google.com/maps/dir/?api=1&origin=Rua+das+Flores+45,+4050-050+Porto&destination=Terminal+Intermodal+de+Campanh%C3%A3,+R.+de+Bonj%C3%B3ia+691,+Porto&travelmode=driving" target="_blank" rel="noopener">🗺️ Unterkunft → Campanhã</a>
+   </div>
+  </div>
+
+  <div class="leg">
+   <h4>🚕 Uber/Bolt in Porto – Richtpreise <span class="b est">geschätzt</span></h4>
+   <table style="font-size:.85rem">
+    <tr><td>Unterkunft ↔ TIC Campanhã</td><td>4–5 km</td><td><b>6–10 €</b></td></tr>
+    <tr><td>Unterkunft ↔ Gaia (Cais / WOW / Taylor's)</td><td>2–3 km</td><td><b>4–7 €</b></td></tr>
+    <tr><td>Unterkunft ↔ Palácio de Cristal / Miragaia</td><td>1,5–2 km</td><td><b>4–6 €</b></td></tr>
+    <tr><td>Unterkunft ↔ Foz do Douro</td><td>6–7 km</td><td><b>8–12 €</b></td></tr>
+    <tr><td>Unterkunft ↔ Casa da Música</td><td>3 km</td><td><b>6–9 €</b></td></tr>
+    <tr><td>Unterkunft ↔ Flughafen</td><td>15 km</td><td><b>15–22 €</b></td></tr>
+   </table>
+   <div class="note">Preis pro Fahrt für 2 Personen. Am 24. abends und am 25. mit Aufschlag (+30–100 %) und Wartezeit rechnen. Bolt ist oft etwas günstiger.</div>
+  </div>
+ </div>
+</details>
 
 <div class="legend">
  <span><span class="b ok">bestätigt 2026</span> offiziell für 2026 bestätigt</span>
@@ -127,7 +275,7 @@ a{color:var(--accent)}
   <div><b>Kleidung</b><ul><li>Regenjacke + Schirm – im Dezember ca. 12 Regentage (IPMA-Mittel)</li><li>Rutschfeste Schuhe – nasses Granitpflaster ist glatt</li><li>Warme Schichten: tagsüber ca. 14–15 °C, nachts ca. 7–8 °C</li><li>Windjacke für Foz/Atlantik</li></ul></div>
   <div><b>Handy & Geld</b><ul><li>Uber- und Bolt-App, Zahlungsart hinterlegt</li><li>Tickets (Lello, Clérigos, Taylor's) als Screenshot</li><li>Powerbank</li><li>Bargeld für kleine Tascas und Marktstände</li></ul></div>
   <div><b>Feiertage</b><ul><li>24.12.: Läden & Märkte schließen ca. 15–17 Uhr <span class="b prev">Vorjahr</span></li><li>25.12.: fast alles zu – Lello, Märkte, Bolhão, Seilbahn Gaia</li><li>Sonnenuntergang ca. 17:10</li></ul></div>
-  <div><b>Notfall</b><ul><li>Notruf: <b><a href="tel:112">112</a></b></li><li>Casa Virtude: <a href="tel:+351910049283">+351 910 049 283</a></li><li>Flor dos Congregados: <a href="tel:+351222002822">+351 22 200 2822</a></li></ul></div>
+  <div><b>Notfall</b><ul><li>Notruf: <b><a href="tel:112">112</a></b></li><li>Casa Virtude: <a href="tel:+351910049283">+351 910 049 283</a></li><li>Taberna dos Carris: über eure <a href="https://www.thefork.com/restaurant/taberna-dos-carris-r829482" target="_blank">TheFork-Buchung</a></li></ul></div>
  </div>
 </section>
 
@@ -176,7 +324,7 @@ a{color:var(--accent)}
  <p class="note">Jede Station hat zusätzlich einen 📍 Karte-Link zu Google Maps.</p>
 </section>
 
-<p class="note">Stand: 27.11.2026. Bitte Öffnungszeiten an den Feiertagen 1–2 Tage vorher kurz bestätigen. Bestätigt für 2026: Spiritus Natalis (Termine & Preis), Lello-Preis, Taylor's am 24.12. (10–17 Uhr), WOW-Weihnachtsprogramm, Weihnachtsmarkt Ferreira Borges, Weihnachtsmarkt Guimarães.</p>
+<p class="note">Stand: 28.11.2026. Bitte Öffnungszeiten an den Feiertagen 1–2 Tage vorher kurz bestätigen. Bestätigt für 2026: Spiritus Natalis (Termine & Preis), Lello-Preis, Taylor's am 24.12. (10–17 Uhr), WOW-Weihnachtsprogramm, Weihnachtsmarkt Ferreira Borges, Weihnachtsmarkt Guimarães.</p>
 </div>
 
 <script>
@@ -241,7 +389,7 @@ const DAYS=[
     sum:'Eintritte ca. 22 € p. P. · Uber 0–16 € für zwei je nach Wetter ' + b(EST) + ' · Essen extra.'}
   ]},
 { id:'d25', label:'Fr 25.12. · Weihnachten',
-  info:`<b>Gesetzlicher Feiertag – fast alles ist geschlossen:</b> Lello, Märkte, Bolhão, die meisten Läden, die Seilbahn Gaia. Geöffnet haben die Torre dos Clérigos (ca. 11–19 Uhr ${b(CHK)}) und das WOW. Taylor's soll laut Recherche 12–18 Uhr offen sein, ihr Shop ist laut Website aber geschlossen. Deshalb: <b>vorher bei Taylor's anrufen</b> (${tel('+351 223 772 973')}). Uber/Bolt fahren, aber mit Aufschlägen ${b(EST)}. Frühstück am 23./24. einkaufen. Abends geht ihr ins <b>Flor dos Congregados (19:00)</b>, 5–7 Min. zu Fuß. Sonnenuntergang 17:11.`,
+  info:`<b>Gesetzlicher Feiertag – fast alles ist geschlossen:</b> Lello, Märkte, Bolhão, die meisten Läden, die Seilbahn Gaia. Geöffnet haben die Torre dos Clérigos (ca. 11–19 Uhr ${b(CHK)}) und das WOW. Taylor's soll laut Recherche 12–18 Uhr offen sein, ihr Shop ist laut Website aber geschlossen. Deshalb: <b>vorher bei Taylor's anrufen</b> (${tel('+351 223 772 973')}). Uber/Bolt fahren, aber mit Aufschlägen ${b(EST)}. Frühstück am 23./24. einkaufen. Abends geht ihr in die <b>Taberna dos Carris (18:30)</b> in der Ribeira, 6–8 Min. zu Fuß. Sonnenuntergang 17:11.`,
   routes:[
   { name:'Route 1 · Messe & Gaia', title:'Weihnachtsmesse in der Sé, Portwein in Gaia und Sonnenuntergang am Jardim do Morro', tags:['ca. 5 km zu Fuß','2 Uber-Fahrten','Empfehlung'],
     stops:[
@@ -253,9 +401,10 @@ const DAYS=[
      {t:'15:15',n:'WOW – Lichterpfad',a:'Rua do Choupelo 39',o:'am 25. prüfen (2024 offen)',ot:PREV,c:'Lichter frei',ct:OK,h:''},
      {ride:true,t:'16:30',n:'Uber/Bolt WOW → Jardim do Morro',c:'ca. 4–6 €',ct:EST,h:'Seilbahn fährt am 25. nicht'},
      {t:'16:45',n:'Jardim do Morro / Serra do Pilar – Sonnenuntergang',o:'immer',c:'frei',h:'17:11 · blaue Stunde bis 17:42'},
-     {t:'17:45',n:'Zu Fuß über das obere Brückendeck → Aliados-Baum → Unterkunft',o:'',c:'frei',h:'Ca. 25 Min. · kurz frischmachen'},
-     {dinner:true,t:'19:00',n:'🍽️ Flor dos Congregados (gebucht)',a:'Travessa dos Congregados 11 · 5–7 Min. zu Fuß',o:'',c:'ca. 25–40 € p. P.',ct:EST,h:'Bacalhau à Casa, Schweinebäckchen aus dem Holzofen',r:['+351 22 200 2822','gebucht']},
-     {t:'21:30',n:'Abendspaziergang Rua das Flores → menschenleere Ribeira',o:'',c:'frei',h:'Sehr romantisch'}
+     {t:'17:45',n:'Zu Fuß hinunter zum Cais de Gaia, über das untere Brückendeck zur Ribeira',o:'immer',c:'frei',h:'Ca. 20 Min. · beleuchtete Altstadt vor euch'},
+     {t:'18:10',n:'Kurzer Bummel am Cais da Ribeira',o:'',c:'frei',h:'Ihr seid schon in der Nähe des Restaurants'},
+     {dinner:true,t:'18:30',n:'🍽️ Taberna dos Carris (gebucht)',a:'R. Nova da Alfândega 12 · 3 Min. vom Cais da Ribeira',o:'',c:'ca. 25–30 € p. P.',ct:EST,h:'Polvo à lagareiro, Bacalhau com broa, Arroz de pato',r:['TheFork','Kontakt über eure Buchung']},
+     {t:'20:45',n:'Abendspaziergang durch die menschenleere Ribeira → Unterkunft',o:'',c:'frei',h:'7 Min. zu Fuß · sehr romantisch'}
     ],
     sum:'Eintritte ca. 20–25 € p. P. · Uber ca. 9–14 € für zwei ' + b(EST) + ' · Essen extra.'},
   { name:'Route 2 · Atlantik in Foz', title:'Clérigos-Turm über der leeren Stadt, dann Wellen und Leuchtturm in Foz do Douro', tags:['ca. 5 km zu Fuß','2 Uber-Fahrten','bei gutem Wetter'],
@@ -267,8 +416,9 @@ const DAYS=[
      {t:'13:45',n:'Mittag/Snack in Foz',o:'wenige offen',ot:CHK,c:'ca. 20–35 € p. P.',ct:EST,h:'Reservieren oder Picknick'},
      {t:'15:00',n:'Jardim do Passeio Alegre & Uferweg zur Douro-Mündung',o:'immer',c:'frei',h:'Palmen, Pavillons'},
      {t:'16:45',n:'Sonnenuntergang am Atlantik',o:'',c:'',h:'17:11'},
-     {ride:true,t:'17:45',n:'Uber/Bolt Foz → Unterkunft',c:'ca. 8–12 € (Feiertag)',ct:EST,h:'Wartezeit einplanen – rechtzeitig bestellen!'},
-     {dinner:true,t:'19:00',n:'🍽️ Flor dos Congregados (gebucht)',a:'Travessa dos Congregados 11',o:'',c:'ca. 25–40 € p. P.',ct:EST,h:'',r:['+351 22 200 2822','gebucht']}
+     {ride:true,t:'17:30',n:'Uber/Bolt Foz → Unterkunft',c:'ca. 8–12 € (Feiertag)',ct:EST,h:'Wartezeit einplanen – rechtzeitig bestellen!'},
+     {t:'17:50',n:'Kurz frischmachen in der Unterkunft',o:'',c:'',h:'Um 18:20 loslaufen'},
+     {dinner:true,t:'18:30',n:'🍽️ Taberna dos Carris (gebucht)',a:'R. Nova da Alfândega 12 · 6–8 Min. zu Fuß',o:'',c:'ca. 25–30 € p. P.',ct:EST,h:'Polvo à lagareiro, Bacalhau com broa',r:['TheFork','Kontakt über eure Buchung']}
     ],
     sum:'Eintritte ca. 10 € p. P. · Uber ca. 16–24 € für zwei ' + b(EST) + ' · Essen extra.'},
   { name:'Route 3 · Ruhig & bei Regen', title:'Langsamer Tag in der Altstadt: Messe, Clérigos, Kirchen, Bolo-Rei-Pause', tags:['ca. 3 km','regentauglich','ohne Uber'],
@@ -280,8 +430,8 @@ const DAYS=[
      {t:'15:00',n:'Igreja do Carmo & Carmelitas (Azulejos außen)',a:'Praça de Carlos Alberto',o:'außen immer',c:'frei',h:'Das „schmalste Haus“ dazwischen'},
      {t:'15:30',n:'Bolo-Rei + 10 Year Old Tawny in der Unterkunft',o:'',c:'',h:'Portugiesisches Weihnachtsritual'},
      {t:'16:50',n:'Miradouro da Vitória oder Passeio das Virtudes',o:'immer',c:'frei',h:'Sonnenuntergang 17:11'},
-     {t:'18:00',n:'Lichter: Aliados-Baum, São Bento',o:'',c:'frei',h:''},
-     {dinner:true,t:'19:00',n:'🍽️ Flor dos Congregados (gebucht)',a:'Travessa dos Congregados 11 · 3 Min. von São Bento',o:'',c:'ca. 25–40 € p. P.',ct:EST,h:'',r:['+351 22 200 2822','gebucht']}
+     {t:'17:30',n:'Lichter: Aliados-Baum, São Bento, Rua das Flores',o:'',c:'frei',h:'Kurz in der Unterkunft vorbei'},
+     {dinner:true,t:'18:30',n:'🍽️ Taberna dos Carris (gebucht)',a:'R. Nova da Alfândega 12 · 6–8 Min. zu Fuß',o:'',c:'ca. 25–30 € p. P.',ct:EST,h:'Bei Regen gemütlich drinnen',r:['TheFork','Kontakt über eure Buchung']}
     ],
     sum:'Eintritte ca. 10 € p. P. · kein Uber nötig · Essen extra.'}
   ]},
@@ -341,7 +491,7 @@ const LINKS=[
  [/Taylor/,[['Website & Tickets','https://www.taylor.pt/en/visit-taylors/port-cellars'],['Tickets kaufen','https://www.taylor.pt/en/visit-taylors/book-your-tickets']]],
  [/WOW/,[['Website WOW','https://wow.pt/'],['Natal no WOW (NiT)','https://www.nit.pt/fora-de-casa/na-cidade/o-natal-esta-a-chegar-ao-wow-com-mais-de-sete-quilometros-de-luzes-a-entrada-e-livre']]],
  [/Casa Virtude/,[['Website','https://casavirtude.pt/']]],
- [/Flor dos Congregados/,[['Website','http://www.flordoscongregados.pt/']]],
+ [/Taberna dos Carris/,[['Eure Route','https://maps.app.goo.gl/6ycmTiZc1PvkusuG9'],['TheFork','https://www.thefork.com/restaurant/taberna-dos-carris-r829482'],['Speisekarte','https://www.thefork.pt/restaurante/taberna-dos-carris-r829482/menu']]],
  [/Lello/,[['Website & Tickets','https://www.livrarialello.pt/']]],
  [/Clérigos(?!.*Spiritus)/,[['Website & Tickets','https://www.torredosclerigos.pt/en/'],['Ticketpreise','https://www.torredosclerigos.pt/en/ticket-office/']]],
  [/Spiritus Natalis/,[['Event (Time Out)','https://www.timeout.pt/porto/pt/musica/spiritus-natalis-1'],['Tickets Clérigos','https://www.torredosclerigos.pt/en/ticket-office/']]],
