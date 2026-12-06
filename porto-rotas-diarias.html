@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porto Natal 2026 – Plano Final 24–26.12.</title>
+<style>
+:root{--bg:#f6f2ea;--card:#fff;--ink:#22201c;--muted:#6b655b;--line:#e4ddd0;--accent:#1f4e79;--gold:#b8862b;--red:#a23b2a;--green:#2f6b3a;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--accent);color:#fff;padding:26px 20px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.6rem}
+header p{margin:0;opacity:.85}
+.wrap{max-width:1050px;margin:0 auto;padding:16px}
+.fixed{background:#fff8e6;border:1px solid #ecd9a6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:.82rem;margin:10px 0}
+.b{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:9px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.b.ok{background:#e3f1e6;color:var(--green)}
+.b.est{background:#fdeedd;color:#9a5a12}
+.b.prev{background:#e8eef6;color:var(--accent)}
+.b.chk{background:#f6e3e0;color:var(--red)}
+nav.days{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+nav.days button{flex:1;min-width:150px;border:2px solid var(--accent);background:#fff;color:var(--accent);padding:10px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.95rem}
+nav.days button.active{background:var(--accent);color:#fff}
+.dayinfo{background:var(--card);border-left:5px solid var(--red);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:.93rem}
+.routes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.routes button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.9rem}
+.routes button.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.route{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.route h3{margin:0 0 4px}
+.route .intro{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:#eef3f8;color:var(--accent);margin:2px 4px 6px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#faf7f1;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.t{white-space:nowrap;font-weight:700;color:var(--accent)}
+tr.ride td{background:#f7f9fc;color:#3d4c5c;font-size:.83rem}
+tr.ride td.t{color:#3d4c5c}
+tr.dinner td{background:#fff8e6}
+.addr{color:var(--muted);font-size:.8rem}
+.res{display:block;margin-top:3px;font-weight:700;color:var(--red);font-size:.82rem}
+.res a{color:var(--red)}
+.sum{margin-top:12px;padding:10px 12px;background:#faf7f1;border-radius:8px;font-size:.88rem}
+section.box{background:var(--card);border-radius:12px;padding:16px;margin:18px 0}
+section.box h2{margin-top:0;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.box ul{margin:6px 0;padding-left:20px;font-size:.9rem}
+.box li{margin:3px 0}
+.chk label{display:block;padding:5px 0;cursor:pointer;font-size:.9rem;border-bottom:1px dashed var(--line)}
+.note{font-size:.8rem;color:var(--muted)}
+/* Painéis expansíveis */
+details.panel{background:var(--card);border-radius:12px;margin:12px 0;box-shadow:0 2px 6px rgba(0,0,0,.08);overflow:hidden;border:2px solid var(--gold)}
+details.panel.travel{border-color:var(--accent)}
+details.panel summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem;background:linear-gradient(90deg,#fff8e6,#fff);user-select:none}
+details.panel.travel summary{background:linear-gradient(90deg,#eaf1f8,#fff)}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary .ico{font-size:1.5rem}
+details.panel summary .txt{flex:1}
+details.panel summary .txt small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+details.panel summary .tap{font-size:.75rem;font-weight:600;color:var(--gold);white-space:nowrap}
+details.panel.travel summary .tap{color:var(--accent)}
+.chev{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;animation:bob 1.4s ease-in-out infinite;transition:transform .35s ease;box-shadow:0 0 0 0 rgba(184,134,43,.6)}
+details.panel.travel .chev{background:var(--accent);box-shadow:0 0 0 0 rgba(31,78,121,.6)}
+@keyframes bob{0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(184,134,43,.5)}50%{transform:translateY(4px);box-shadow:0 0 0 8px rgba(184,134,43,0)}}
+details.panel[open] .chev{animation:none;transform:rotate(180deg)}
+details.panel[open] .tap{visibility:hidden}
+details.panel .inner{padding:4px 16px 16px;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fffdf8}
+.rcard h3{margin:0 0 2px;font-size:1.05rem}
+.rcard .when{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.8rem;padding:2px 9px;border-radius:10px;margin:4px 0 8px}
+.rcard p{margin:6px 0;font-size:.9rem}
+.rcard ul{margin:4px 0 6px;padding-left:20px;font-size:.88rem}
+.rcard .meta{font-size:.86rem;display:grid;grid-template-columns:120px 1fr;gap:3px 8px;margin-top:6px}
+.rcard .meta b{color:var(--muted);font-weight:600}
+.leg{border-left:4px solid var(--accent);background:#f7f9fc;border-radius:6px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+.leg h4{margin:0 0 4px;font-size:.98rem}
+.leg .row{display:flex;flex-wrap:wrap;gap:6px 14px;margin:3px 0}
+.links{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px}
+.links a{font-size:.75rem;text-decoration:none;background:#eef3f8;border:1px solid #d6e2ee;padding:1px 7px;border-radius:9px;white-space:nowrap}
+.links a:hover{background:#dbe8f5}
+.linklist{columns:2 260px;font-size:.88rem}
+.linklist a{display:block;padding:3px 0}
+a{color:var(--accent)}
+@media (max-width:680px){
+ table,thead,tbody,tr,td,th{display:block}
+ thead{display:none}
+ tr{border-bottom:1px solid var(--line);padding:6px 4px}
+ td{border:none;padding:2px 0}
+ td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400;font-size:.78rem}
+}
+@media print{nav,.routes{display:none}.day,.route{display:block!important}.route{page-break-inside:avoid;margin-bottom:14px}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+ <h1>🎄 Porto – Plano Final 24 a 26 de Dezembro de 2026</h1>
+ <p>Alojamento Rua das Flores 45 · a pé + Uber/Bolt · 3 rotas à escolha por dia</p>
+</header>
+<div class="wrap">
+
+<!-- ===== Painel 1: Jantares reservados ===== -->
+<details class="panel">
+ <summary>
+  <span class="ico">🍽️</span>
+  <span class="txt">Jantares reservados<small>24.12. 19:00 Casa Virtude · 25.12. 18:30 Taberna dos Carris</small></span>
+  <span class="tap">Tocar</span>
+  <span class="chev">▼</span>
+ </summary>
+ <div class="inner">
+
+  <div class="rcard">
+   <h3>🎄 Casa Virtude – Consoada (Véspera de Natal)</h3>
+   <span class="when">Qui 24.12. · 19:00 · reservado</span>
+   <p>Um restaurante romântico e familiar mesmo junto ao terraço panorâmico do <b>Passeio das Virtudes</b>. Paredes de pedra, luz acolhedora e mesas de madeira; do piso superior vêem-se os telhados de Miragaia, o Douro e as caves de vinho do Porto iluminadas em Gaia. A cozinha é tradicional portuguesa com foco em peixe e marisco.</p>
+   <b style="font-size:.9rem">Pratos especiais & recomendações:</b>
+   <ul>
+    <li><b>Polvo Assado Gratinado</b> – polvo gratinado no forno com queijo dos Açores e puré de batata (aprox. 27 €)</li>
+    <li><b>Bochecha de Porco Preto</b> – bochechas estufadas de porco preto (aprox. 22 €)</li>
+    <li><b>Arroz Caldoso do Mar</b> – arroz de marisco bem apurado, ideal para partilhar</li>
+    <li>Como entrada: <b>Croquetes de Alheira</b> e um <b>Caldo Verde</b></li>
+    <li>💡 Perguntem se há <b>menu de Consoada ou Bacalhau</b> – é a ceia tradicional da véspera de Natal em Portugal.</li>
+    <li>💡 Por volta das 17:10 é o pôr do sol no Passeio – quem chegar mais cedo aproveita a vista antes. Peçam uma mesa em cima com vista.</li>
+   </ul>
+   <div class="meta">
+    <b>Preço</b><span>aprox. 35–45 € p. p. incl. bebida</span>
+    <b>Morada</b><span>Passeio das Virtudes 33, 4050-629 Porto</span>
+    <b>Caminho</b><span>aprox. 12–15 min. a pé a subir (Miragaia) · na noite de Natal não dependam da Uber</span>
+    <b>Telefone</b><span><a href="tel:+351910049283">+351 910 049 283</a> (também WhatsApp)</span>
+    <b>Bom saber</b><span>Dois pisos, poucas opções veganas, sem elevador. Em dezembro de 2025 houve algumas críticas a doses pequenas – se necessário, peçam mais uma entrada.</span>
+   </div>
+   <div class="links">
+    <a href="https://www.google.com/maps/dir/?api=1&origin=Rua+das+Flores+45,+4050-050+Porto&destination=Casa+Virtude,+Passeio+das+Virtudes+33,+Porto&travelmode=walking" target="_blank" rel="noopener">🗺️ A pé desde o alojamento</a>
+    <a href="https://casavirtude.pt/" target="_blank" rel="noopener">🔗 Website</a>
+    <a href="https://www.thefork.pt/restaurante/casa-virtude-r66815" target="_blank" rel="noopener">🔗 TheFork</a>
+    <a href="https://www.tripadvisor.com/Restaurant_Review-g189180-d4811841-Reviews-Casa_Virtude-Porto_Porto_District_Northern_Portugal.html" target="_blank" rel="noopener">🔗 Tripadvisor</a>
+   </div>
+  </div>
+
+  <div class="rcard">
+   <h3>✨ Taberna dos Carris – Dia de Natal</h3>
+   <span class="when">Sex 25.12. · 18:30 · reservado</span>
+   <p>Uma taberna rústica e acolhedora na <b>Ribeira</b>, a poucos passos do Douro (paragem do elétrico Infante mesmo em frente). Bancos estofados amarelos, mesas de madeira e um ambiente animado e caloroso. Cozinha portuguesa clássica: bacalhau, polvo, peixe fresco e pratos tradicionais do norte – com preços claros e justos. Ideal para a noite de Natal, quando quase tudo o resto está fechado.</p>
+   <b style="font-size:.9rem">Pratos especiais & recomendações (ementa 2025):</b>
+   <ul>
+    <li><b>Polvo à lagareiro</b> – polvo grelhado com azeite, alho e batata a murro (26 €) – o clássico</li>
+    <li><b>Lombo de bacalhau com broa</b> – lombo de bacalhau com crosta de broa de milho (20 €) – perfeito para o dia de Natal</li>
+    <li><b>Arroz de pato</b> – arroz de pato no forno, típico do norte (22 €)</li>
+    <li><b>Bochechas de vaca</b> (21 €) · <b>Dourada/Robalo</b> (23 €) · <b>Sardinhas</b> (18 €)</li>
+    <li>Para partilhar antes: <b>Bacalhau à brás</b> (9 €)</li>
+    <li>💡 Perguntem pelo <b>„Christmas Menu '26“</b> – no TheFork aparece um menu de Natal.</li>
+    <li>💡 Depois, um passeio pelo Cais da Ribeira quase deserto com vista para a ponte iluminada.</li>
+   </ul>
+   <div class="meta">
+    <b>Preço</b><span>aprox. 25–30 € p. p. (prato principal + bebida) <span class="b est">estimado</span></span>
+    <b>Morada</b><span>R. Nova da Alfândega 12, 4050-430 Porto</span>
+    <b>Caminho</b><span>aprox. 6–8 min. a pé pelo Largo de São Domingos</span>
+    <b>Telefone</b><span>sem número verificado – contacto através da vossa reserva no TheFork / confirmação <span class="b chk">não confirmado</span></span>
+    <b>Avaliações</b><span>Google 4,7/5 (aprox. 690) · TheFork 8,5/10</span>
+   </div>
+   <div class="links">
+    <a href="https://maps.app.goo.gl/6ycmTiZc1PvkusuG9" target="_blank" rel="noopener">🗺️ A vossa rota</a>
+    <a href="https://www.thefork.com/restaurant/taberna-dos-carris-r829482" target="_blank" rel="noopener">🔗 TheFork</a>
+    <a href="https://www.thefork.pt/restaurante/taberna-dos-carris-r829482/menu" target="_blank" rel="noopener">🔗 Ementa</a>
+    <a href="https://www.tripadvisor.com/Restaurant_Review-g189180-d28045794-Reviews-Taberna_Dos_Carris-Porto_Porto_District_Northern_Portugal.html" target="_blank" rel="noopener">🔗 Tripadvisor</a>
+   </div>
+  </div>
+  <p class="note">O Flor dos Congregados foi cancelado (fechado a 25.12.) e substituído pela Taberna dos Carris.</p>
+ </div>
+</details>
+
+<!-- ===== Painel 2: Viagem & Informações ===== -->
+<details class="panel travel">
+ <summary>
+  <span class="ico">🚌</span>
+  <span class="txt">Ida, Volta & Alojamento<small>Flixbus 23.12. ida · 28.12. volta · preços Uber/Bolt</small></span>
+  <span class="tap">Tocar</span>
+  <span class="chev">▼</span>
+ </summary>
+ <div class="inner">
+
+  <div class="leg">
+   <h4>🏠 Alojamento</h4>
+   <div><b>Rua das Flores 45, 1º Esquerdo Traseiras</b>, 4050-050 Porto</div>
+   <div class="note">1.º andar esquerdo, traseiras · no centro histórico, a 3 min. da Estação de São Bento</div>
+   <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Rua+das+Flores+45,+4050-050+Porto" target="_blank" rel="noopener">📍 Mapa</a></div>
+  </div>
+
+  <div class="leg">
+   <h4>➡️ Viagem de ida – Quarta-feira, 23.12.</h4>
+   <div class="row"><span>🚕 <b>antes:</b> Uber/Bolt Porches → paragem Flixbus Armação de Pêra</span><span>aprox. 3–4 km · 6–8 min. · aprox. 5–8 € <span class="b est">estimado</span></span></div>
+   <div class="row"><span>🚌 <b>08:30 Flixbus</b> de Armação de Pêra (Via Dorsal, N269-1)</span><span>→ <b>15:45</b> Porto TIC Campanhã</span></div>
+   <div class="row"><span>🚕 <b>depois:</b> Uber/Bolt TIC Campanhã → Rua das Flores 45</span><span>aprox. 4–5 km · 12–18 min. · aprox. 6–10 € <span class="b est">estimado</span></span></div>
+   <div class="note">Estar na paragem 15 min. antes da partida. ⚠️ No vosso calendário esta viagem aparece das 09:00–16:15 – confirmem rapidamente as horas no bilhete da Flixbus.</div>
+   <div class="links">
+    <a href="https://www.google.com/maps/dir/?api=1&origin=Porches,+Portugal&destination=Via+Dorsal+de+Arma%C3%A7%C3%A3o+de+P%C3%AAra,+N269-1,+8365-130+Arma%C3%A7%C3%A3o+de+P%C3%AAra&travelmode=driving" target="_blank" rel="noopener">🗺️ Porches → Paragem</a>
+    <a href="https://www.google.com/maps/dir/?api=1&origin=Terminal+Intermodal+de+Campanh%C3%A3,+R.+de+Bonj%C3%B3ia+691,+Porto&destination=Rua+das+Flores+45,+4050-050+Porto&travelmode=driving" target="_blank" rel="noopener">🗺️ Campanhã → Alojamento</a>
+    <a href="https://www.flixbus.pt/" target="_blank" rel="noopener">🔗 Flixbus</a>
+   </div>
+  </div>
+
+  <div class="leg">
+   <h4>⬅️ Viagem de volta – Segunda-feira, 28.12.</h4>
+   <div class="row"><span>🚕 <b>aprox. 08:15</b> Uber/Bolt Rua das Flores 45 → TIC Campanhã</span><span>aprox. 4–5 km · 12–18 min. · aprox. 6–10 € <span class="b est">estimado</span></span></div>
+   <div class="row"><span>🚌 <b>09:00 Flixbus</b> de Porto TIC Campanhã (R. de Bonjóia 691)</span><span>→ aprox. 15:50 Armação de Pêra (segundo o vosso calendário)</span></div>
+   <div class="row"><span>🚕 <b>depois:</b> Uber/Bolt Armação de Pêra → Porches</span><span>aprox. 5–8 € <span class="b est">estimado</span></span></div>
+   <div class="note">Verifiquem a Uber na app na véspera e peçam cedo de manhã – segunda-feira de manhã há trânsito de hora de ponta. Estar no autocarro 15 min. antes.</div>
+   <div class="links">
+    <a href="https://www.google.com/maps/dir/?api=1&origin=Rua+das+Flores+45,+4050-050+Porto&destination=Terminal+Intermodal+de+Campanh%C3%A3,+R.+de+Bonj%C3%B3ia+691,+Porto&travelmode=driving" target="_blank" rel="noopener">🗺️ Alojamento → Campanhã</a>
+   </div>
+  </div>
+
+  <div class="leg">
+   <h4>🚕 Uber/Bolt no Porto – Preços indicativos <span class="b est">estimado</span></h4>
+   <table style="font-size:.85rem">
+    <tr><td>Alojamento ↔ TIC Campanhã</td><td>4–5 km</td><td><b>6–10 €</b></td></tr>
+    <tr><td>Alojamento ↔ Gaia (Cais / WOW / Taylor's)</td><td>2–3 km</td><td><b>4–7 €</b></td></tr>
+    <tr><td>Alojamento ↔ Palácio de Cristal / Miragaia</td><td>1,5–2 km</td><td><b>4–6 €</b></td></tr>
+    <tr><td>Alojamento ↔ Foz do Douro</td><td>6–7 km</td><td><b>8–12 €</b></td></tr>
+    <tr><td>Alojamento ↔ Casa da Música</td><td>3 km</td><td><b>6–9 €</b></td></tr>
+    <tr><td>Alojamento ↔ Aeroporto</td><td>15 km</td><td><b>15–22 €</b></td></tr>
+   </table>
+   <div class="note">Preço por viagem para 2 pessoas. Na noite de 24 e no dia 25 contem com tarifa dinâmica (+30–100 %) e tempo de espera. A Bolt costuma ser um pouco mais barata.</div>
+  </div>
+ </div>
+</details>
+
+<div class="legend">
+ <span><span class="b ok">confirmado 2026</span> confirmado oficialmente para 2026</span>
+ <span><span class="b est">estimado</span> valor indicativo, pode variar</span>
+ <span><span class="b prev">ano anterior</span> informação de 2024/2025</span>
+ <span><span class="b chk">não confirmado</span> ligar / verificar antes</span>
+</div>
+
+<nav class="days" id="daynav"></nav>
+<div id="dayinfo"></div>
+<div class="routes" id="routenav"></div>
+<div id="route"></div>
+
+<section class="box">
+ <h2>📞 Reservas & Bilhetes – Checklist</h2>
+ <div class="chk">
+  <label><input type="checkbox"> <b>Spiritus Natalis</b> (Concerto Igreja dos Clérigos, 26.12. 21:00, 24 € <span class="b ok">confirmado 2026</span>) – online <a href="https://www.torredosclerigos.pt/en/" target="_blank">torredosclerigos.pt</a> · Tel. <a href="tel:+351220145489">+351 220 145 489</a></label>
+  <label><input type="checkbox"> <b>Torre dos Clérigos</b> – bilhete online, mesmo número <a href="tel:+351220145489">+351 220 145 489</a></label>
+  <label><input type="checkbox"> <b>Taylor's Port Cellars</b> – online <a href="https://www.taylor.pt/en/visit-taylors/book-your-tickets" target="_blank">taylor.pt</a> · Tel. <a href="tel:+351223772973">+351 223 772 973</a> · visit@taylor.pt</label>
+  <label><input type="checkbox"> <b>Livraria Lello</b> – horário online em livrarialello.pt (sem reserva telefónica)</label>
+  <label><input type="checkbox"> <b>Casa da Mariquinhas</b> (Jantar com Fado) – <a href="tel:+351915613877">+351 915 613 877</a> · <a href="https://casadamariquinhas.pt/en/" target="_blank">casadamariquinhas.pt</a></label>
+  <label><input type="checkbox"> <b>O Fado</b> (Jantar com Fado) – <a href="tel:+351222026937">+351 222 026 937</a> · info@ofado.com</label>
+  <label><input type="checkbox"> <b>Taberna dos Mercadores</b> – <a href="tel:+351222010510">+351 222 010 510</a>, ligar apenas das 10:30–11:30 <span class="b chk">número de fonte externa</span></label>
+  <label><input type="checkbox"> <b>Quinta do Bomfim</b> (Douro) – <a href="tel:+351254730370">+351 254 730 370</a> · quintadobomfim@symington.com</label>
+  <label><input type="checkbox"> <b>Cantina 32</b> (Alternativa) – <a href="tel:+351222039069">+351 22 203 9069</a> / <a href="tel:+351962207963">+351 962 207 963</a></label>
+  <label><input type="checkbox"> <b>Bolo-Rei</b> na Padaria Ribeiro: encomendar até 23.12. (Praça Guilherme Gomes Fernandes 21)</label>
+  <label><input type="checkbox"> <b>Pequeno-almoço para 25.12.</b> comprar nos dias 23/24</label>
+  <label><input type="checkbox"> <b>Uber/Bolt na noite de 24.12.</b> não contar com eles – ir a pé</label>
+ </div>
+ <p class="note">As caixas não ficam guardadas – imprimir para ir riscando.</p>
+</section>
+
+<section class="box">
+ <h2>🚕 Uber / Bolt – Preços indicativos <span class="b est">estimado</span></h2>
+ <ul>
+  <li>Dentro do centro histórico / para Gaia: <b>aprox. 4–7 €</b></li>
+  <li>Centro ↔ Foz / Palácio de Cristal / Boavista: <b>aprox. 7–10 €</b></li>
+  <li>Centro ↔ Aeroporto: <b>aprox. 15–22 €</b></li>
+  <li>Porto ↔ Guimarães (aprox. 55 km): <b>aprox. 50–70 € por trajeto</b></li>
+  <li>Porto ↔ Pinhão/Douro (aprox. 130 km): <b>aprox. 120–170 € por trajeto</b> – por isso é melhor comboio ou tour guiada</li>
+  <li>Nos feriados e à noite: <b>tarifa dinâmica de +30–100 %</b> e tempos de espera maiores, sobretudo a 24 a partir das 18h e a 25 de manhã</li>
+ </ul>
+ <p class="note">Preços por viagem para duas pessoas. Comparar ambas as apps antes de pedir – a Bolt no Porto costuma ser um pouco mais barata.</p>
+</section>
+
+<section class="box">
+ <h2>🎒 O que precisam</h2>
+ <div class="grid">
+  <div><b>Roupa</b><ul><li>Impermeável + guarda-chuva – em dezembro há cerca de 12 dias de chuva (média IPMA)</li><li>Calçado antiderrapante – a calçada de granito molhada escorrega</li><li>Camadas quentes: aprox. 14–15 °C de dia, aprox. 7–8 °C à noite</li><li>Corta-vento para a Foz/Atlântico</li></ul></div>
+  <div><b>Telemóvel & Dinheiro</b><ul><li>App Uber e Bolt, método de pagamento associado</li><li>Bilhetes (Lello, Clérigos, Taylor's) em captura de ecrã</li><li>Powerbank</li><li>Dinheiro vivo para pequenas tascas e bancas de mercado</li></ul></div>
+  <div><b>Feriados</b><ul><li>24.12.: lojas e mercados fecham por volta das 15–17h <span class="b prev">ano anterior</span></li><li>25.12.: quase tudo fechado – Lello, mercados, Bolhão, Teleférico de Gaia</li><li>Pôr do sol por volta das 17:10</li></ul></div>
+  <div><b>Emergência</b><ul><li>Emergência: <b><a href="tel:112">112</a></b></li><li>Casa Virtude: <a href="tel:+351910049283">+351 910 049 283</a></li><li>Taberna dos Carris: através da vossa <a href="https://www.thefork.com/restaurant/taberna-dos-carris-r829482" target="_blank">reserva no TheFork</a></li></ul></div>
+ </div>
+</section>
+
+<section class="box">
+ <h2>🍰 Sabores de Natal a provar</h2>
+ <ul>
+  <li><b>Bolo-Rei</b>: Padaria Ribeiro (favorito dos leitores), Confeitaria do Bolhão (Rua Formosa 339, todo o ano), Confeitaria Petúlia</li>
+  <li><b>Rabanadas, Filhoses, Sonhos</b>: só na época – comprar nos dias 23/24</li>
+  <li><b>Consoada (24.)</b>: Bacalhau cozido com todos, no norte muitas vezes com polvo · <b>25.</b>: Roupa velha</li>
+  <li>A acompanhar, um <b>10 Year Old Tawny</b> – a combinação portuense</li>
+ </ul>
+</section>
+
+<section class="box">
+ <h2>🌐 Links úteis</h2>
+ <div class="linklist">
+  <b>Natal no Porto</b>
+  <a href="https://agendaculturalporto.org/natal-no-porto-2026-tera-concertos-gratis-nos-aliados-e-pista-de-gelo-na-boavista/" target="_blank">Programa de Natal Porto 2026 (Agenda Cultural)</a>
+  <a href="https://www.visitportugal.com/en/node/283487" target="_blank">Natal no Porto 2026 (Visit Portugal)</a>
+  <a href="https://www.timeout.pt/porto/pt/musica/spiritus-natalis-1" target="_blank">Spiritus Natalis (Time Out)</a>
+  <a href="https://www.visitportugal.com/en/node/525929" target="_blank">Mercado de Natal Ferreira Borges</a>
+  <a href="https://www.timeout.pt/porto/pt/compras/sitios-para-comprar-bolo-rei-no-porto" target="_blank">Onde comprar Bolo-Rei (Time Out)</a>
+  <a href="https://newinporto.nit.pt/comida/quinta-20h15os-leitores-da-nip-decidiram-melhor-bolo-rei-do-porto" target="_blank">Melhor Bolo-Rei do Porto (New in Porto)</a>
+  <b>Monumentos & Bilhetes</b>
+  <a href="https://www.torredosclerigos.pt/en/" target="_blank">Torre & Igreja dos Clérigos</a>
+  <a href="https://www.livrarialello.pt/" target="_blank">Livraria Lello</a>
+  <a href="https://www.taylor.pt/en/visit-taylors/port-cellars" target="_blank">Taylor's Port Cellars</a>
+  <a href="https://wow.pt/" target="_blank">WOW – World of Wine</a>
+  <a href="https://www.palaciodabolsa.com/" target="_blank">Palácio da Bolsa</a>
+  <a href="https://mercadobolhao.pt/" target="_blank">Mercado do Bolhão</a>
+  <a href="https://www.cafemajestic.com/en/Majestic-Cafe/Menus.aspx" target="_blank">Café Majestic</a>
+  <a href="https://casadamusica.com/" target="_blank">Casa da Música – Programação</a>
+  <b>Fado</b>
+  <a href="https://casadamariquinhas.pt/en/" target="_blank">Casa da Mariquinhas</a>
+  <a href="https://www.ofado.com/" target="_blank">O Fado</a>
+  <a href="https://oportofado.com/en/live-fado/fado-concerts/ideal-clube-de-fado/" target="_blank">Ideal Clube de Fado (concerto, também aos domingos)</a>
+  <b>Passeios & Transportes</b>
+  <a href="https://www.cp.pt/" target="_blank">CP – Horários de comboios (Douro, Guimarães)</a>
+  <a href="https://www.visitportugal.com/en/node/403613" target="_blank">Quinta do Bomfim (Pinhão)</a>
+  <a href="https://aromariadeportugal.pt/l/mercado-de-natal-de-guimaraes/" target="_blank">Mercado de Natal de Guimarães</a>
+  <a href="https://www.douroazul.com/" target="_blank">Douro Azul – Cruzeiros</a>
+  <a href="https://www.uber.com/pt/pt-pt/" target="_blank">Uber</a>
+  <a href="https://bolt.eu/pt-pt/cities/porto/" target="_blank">Bolt Porto</a>
+  <a href="https://www.ipma.pt/en/" target="_blank">Meteorologia – IPMA</a>
+ </div>
+ <p class="note">Cada paragem tem também um link 📍 Mapa para o Google Maps.</p>
+</section>
+
+<p class="note">Atualizado em: 28.11.2026. Confirmar os horários nos feriados 1–2 dias antes. Confirmado para 2026: Spiritus Natalis (datas e preço), preço da Lello, Taylor's a 24.12. (10–17h), programa de Natal do WOW, Mercado de Natal Ferreira Borges, Mercado de Natal de Guimarães.</p>
+</div>
+
+<script>
+const OK='ok',EST='est',PREV='prev',CHK='chk';
+const L={ok:'confirmado 2026',est:'estimado',prev:'ano anterior',chk:'não confirmado'};
+const b=k=>k?`<span class="b ${k}">${L[k]}</span>`:'';
+const tel=(n,label)=>`<a href="tel:${n.replace(/[^+\d]/g,'')}">${label||n}</a>`;
+
+const DAYS=[
+{ id:'d24', label:'Qui 24.12. · Véspera de Natal',
+  info:`<b>A Véspera de Natal não é feriado oficial</b>, mas a cidade fecha à tarde. Os mercados fecham por volta das 15:30–17:00 ${b(PREV)}. À noite a <b>Uber/Bolt é escassa e cara</b> ${b(EST)}. Por isso vão a pé para a <b>Casa Virtude (19:00)</b>: desde a Rua das Flores são aprox. 12–15 min. a subir. Pôr do sol aprox. 17:10.`,
+  routes:[
+  { name:'Rota 1 · Centro Histórico & Caves', title:'Centro histórico de manhã, Taylor\'s em Gaia, pôr do sol no Jardim do Morro', tags:['aprox. 6 km a pé','2 viagens Uber','Recomendação'],
+    stops:[
+     {t:'8:30',n:'Pequeno-almoço Confeitaria do Bolhão',a:'Rua Formosa 339',o:'abre cedo',ot:CHK,c:'aprox. 8–12 € p. p.',ct:EST,h:'Levar logo Bolo-Rei/Rabanadas para dia 25'},
+     {t:'9:30',n:'Mercado do Bolhão',a:'Rua Formosa',o:'até aprox. 18:00',ot:PREV,c:'grátis',h:'Bancas de bacalhau, queijos – é aqui que o Porto faz compras para a Consoada'},
+     {t:'10:30',n:'Estação de São Bento (átrio dos azulejos)',a:'Praça Almeida Garrett',o:'sempre',c:'grátis',h:'Paragem para fotos'},
+     {t:'11:00',n:'Sé do Porto + Terreiro da Sé',a:'Terreiro da Sé',o:'de manhã',ot:CHK,c:'Igreja grátis · Claustro aprox. 3 €',ct:EST,h:'Vista sobre os telhados'},
+     {t:'12:00',n:'Almoço: Casa Guedes',a:'Praça dos Poveiros 130',o:'normal 10–24h, dia 24 incerto',ot:CHK,c:'aprox. 8–12 € p. p.',ct:EST,h:'Sandes de Pernil com queijo da Serra, comer leve',r:['+351 22 200 2874','ligar antes']},
+     {ride:true,t:'13:15',n:'Uber/Bolt Casa Guedes → Taylor\'s (Gaia)',c:'aprox. 6–8 €',ct:EST,h:'Em alternativa, 25 min. a pé pela ponte'},
+     {t:'13:30',n:'Taylor\'s Port Cellars',a:'Rua do Choupelo 250, Gaia',o:'24.12.: 10:00–17:00',ot:OK,c:'aprox. 20–25 € p. p.',ct:EST,h:'Audioguia + 2 vinhos do Porto',r:['+351 223 772 973','reservar online: taylor.pt']},
+     {t:'15:15',n:'WOW – „Natal no WOW“',a:'Rua do Choupelo 39, Gaia',o:'dia 24 até às 18:00',ot:PREV,c:'percurso de luzes grátis · museus extra',ct:OK,h:'Árvore de Natal, luzes'},
+     {ride:true,t:'16:30',n:'Uber/Bolt WOW → Jardim do Morro',c:'aprox. 4–6 €',ct:EST,h:'Ou 15 min. a subir a pé'},
+     {t:'16:45',n:'Jardim do Morro – Pôr do sol',a:'Av. da República, Gaia',o:'sempre',c:'grátis',h:'Pôr do sol 17:10, vista para a Ribeira'},
+     {t:'17:30',n:'Regresso a pé pelo tabuleiro superior da Ponte Luís I',o:'sempre',c:'grátis',h:'O centro histórico já está iluminado · 20 min. até ao alojamento'},
+     {t:'18:00',n:'Refrescar-se no alojamento',o:'',c:'',h:'Sair às 18:40'},
+     {dinner:true,t:'19:00',n:'🍽️ Casa Virtude (reservado)',a:'Passeio das Virtudes 33 · 12–15 min. a pé',o:'',c:'aprox. 35–45 € p. p.',ct:EST,h:'Perguntar pelo menu de Consoada/Bacalhau',r:['+351 910 049 283','reservado']},
+     {t:'21:30',n:'Regresso a pé',o:'',c:'',h:'Uber pouco fiável na noite de Natal'}
+    ],
+    sum:'Entradas aprox. 25–30 € p. p. · Uber aprox. 10–14 € para dois ' + b(EST) + ' · Refeições à parte.'},
+  { name:'Rota 2 · Lello, Clérigos & Virtudes', title:'Distâncias curtas: Lello, Torre, Palácio de Cristal e pôr do sol mesmo junto ao restaurante', tags:['aprox. 4 km a pé','1 viagem Uber','sem atravessar o rio'],
+    stops:[
+     {t:'8:30',n:'Pequeno-almoço Mercador Café & Brunch',a:'Rua das Flores 180',o:'dia 24 incerto',ot:CHK,c:'aprox. 10–18 € p. p.',ct:EST,h:'Em alternativa Floresta Cafe, Rua das Flores 146'},
+     {t:'9:15',n:'Livraria Lello',a:'Rua das Carmelitas 144',o:'aberta a 24',ot:CHK,c:'15,95 € p. p.',ct:OK,h:'O vale é descontado na compra de livro · Full Experience 23,95 €',r:['só online','livrarialello.pt – reservar horário']},
+     {t:'10:15',n:'Torre dos Clérigos + Presépio na igreja',a:'Rua de São Filipe de Nery',o:'24.12. reduzido aprox. 9–14h',ot:CHK,c:'aprox. 10 € p. p.',ct:EST,h:'225 degraus',r:['+351 220 145 489','bilhete online: torredosclerigos.pt']},
+     {t:'11:30',n:'Rua Miguel Bombarda – Galerias & Lojas',a:'Quarteirão Miguel Bombarda',o:'lojas fecham cedo',ot:PREV,c:'grátis',h:'Últimos presentes'},
+     {t:'12:30',n:'Almoço pela zona do Carmo/Clérigos',o:'',c:'aprox. 12–20 € p. p.',ct:EST,h:'Comer leve'},
+     {t:'13:30',n:'Jardins do Palácio de Cristal',a:'Rua de Dom Manuel II',o:'durante o dia',ot:PREV,c:'grátis',h:'Pavões, vista para o Douro'},
+     {ride:true,t:'14:45',n:'Uber/Bolt Palácio de Cristal → Mercado Ferreira Borges',c:'aprox. 4–6 €',ct:EST,h:'Ou 15 min. a descer a pé'},
+     {t:'15:00',n:'Mercado de Natal Ferreira Borges',a:'Edifício Hard Club, a 2 min. do alojamento',o:'dia 24 provavelmente fecha mais cedo',ot:CHK,c:'grátis',ct:OK,h:'Mercado confirmado para 2026 (14.11.–06.01.)'},
+     {t:'15:45',n:'Pausa no alojamento',o:'',c:'',h:'Mudar de roupa para a noite'},
+     {t:'16:45',n:'Passeio das Virtudes – Pôr do sol',a:'12–15 min. a pé',o:'sempre',c:'grátis',h:'Pôr do sol 17:10, depois as luzes de Miragaia'},
+     {t:'17:30',n:'Passeio por Miragaia, copo de vinho do Porto',o:'alguns bares abertos',ot:CHK,c:'aprox. 5–8 € por copo',ct:EST,h:'Ficar por perto a pé'},
+     {dinner:true,t:'19:00',n:'🍽️ Casa Virtude (reservado)',a:'Passeio das Virtudes 33',o:'',c:'aprox. 35–45 € p. p.',ct:EST,h:'Já estão no local',r:['+351 910 049 283','reservado']}
+    ],
+    sum:'Entradas aprox. 26 € p. p. · Uber aprox. 5 € para dois ' + b(EST) + ' · Refeições à parte.'},
+  { name:'Rota 3 · Tranquila / com chuva', title:'Dia calmo com paragens cobertas: Bolsa, São Francisco, mercado – opcional Missa do Galo', tags:['aprox. 3 km','ideal para chuva','2 viagens Uber'],
+    stops:[
+     {t:'9:30',n:'Pequeno-almoço demorado na Rua das Flores',o:'dia 24 incerto',ot:CHK,c:'aprox. 10–18 € p. p.',ct:EST,h:'Começar sem pressas'},
+     {t:'10:30',n:'Palácio da Bolsa (Salão Árabe)',a:'Rua de Ferreira Borges',o:'só com visita guiada, confirmar horários dia 24',ot:CHK,c:'aprox. 13 € p. p.',ct:EST,h:'Coberto, aprox. 45 min.'},
+     {t:'11:30',n:'Igreja de São Francisco',a:'Rua do Infante D. Henrique',o:'de manhã',ot:CHK,c:'aprox. 9 € p. p.',ct:EST,h:'Talha dourada barroca, catacumbas'},
+     {t:'12:30',n:'Almoço numa rua lateral da Ribeira',o:'',c:'aprox. 15–25 € p. p.',ct:EST,h:'Comer leve'},
+     {t:'13:45',n:'Mercado de Natal Ferreira Borges (coberto)',o:'provavelmente até à tarde',ot:CHK,c:'grátis',ct:OK,h:'Artesanato, iguarias'},
+     {t:'14:45',n:'Confeitaria: Bolo-Rei + Vinho do Porto',o:'até aprox. 16–17h',ot:PREV,c:'aprox. 5–8 € p. p.',ct:EST,h:'Provar rabanadas'},
+     {t:'15:30',n:'Pausa de descanso no alojamento',o:'',c:'',h:''},
+     {t:'17:00',n:'Passeio das luzes Rua das Flores → Avenida dos Aliados',o:'luzes ao anoitecer',ot:OK,c:'grátis',h:'Árvore gigante · encurtar se chover'},
+     {ride:true,t:'18:45',n:'Com chuva forte: Uber/Bolt para a Casa Virtude',c:'aprox. 5–8 € (mais caro na véspera)',ct:EST,h:'Pedir cedo – possíveis longas esperas'},
+     {dinner:true,t:'19:00',n:'🍽️ Casa Virtude (reservado)',a:'Passeio das Virtudes 33',o:'',c:'aprox. 35–45 € p. p.',ct:EST,h:'',r:['+351 910 049 283','reservado']},
+     {t:'a partir 22:30',n:'Opcional: Missa do Galo',a:'Sé do Porto ou Igreja da Lapa',o:'horário 2026 ainda por confirmar, típico 22:30–23:00',ot:PREV,c:'grátis',h:'Confirmar aviso na Sé'},
+     {ride:true,t:'depois',n:'Uber/Bolt de volta, se for na Lapa',c:'aprox. 5–8 € (suplemento)',ct:EST,h:'Sé → alojamento 8 min. a pé'}
+    ],
+    sum:'Entradas aprox. 22 € p. p. · Uber 0–16 € para dois consoante o tempo ' + b(EST) + ' · Refeições à parte.'}
+  ]},
+{ id:'d25', label:'Sex 25.12. · Dia de Natal',
+  info:`<b>Feriado oficial – quase tudo está fechado:</b> Lello, mercados, Bolhão, a maioria das lojas, Teleférico de Gaia. Estão abertos a Torre dos Clérigos (aprox. 11–19h ${b(CHK)}) e o WOW. A Taylor's deve estar aberta das 12–18h segundo pesquisa, mas a loja online indica fechado. Por isso: <b>ligar antes para a Taylor's</b> (${tel('+351 223 772 973')}). Uber/Bolt circulam, mas com tarifa dinâmica ${b(EST)}. Comprar o pequeno-almoço nos dias 23/24. À noite vão à <b>Taberna dos Carris (18:30)</b> na Ribeira, a 6–8 min. a pé. Pôr do sol 17:11.`,
+  routes:[
+  { name:'Rota 1 · Missa & Gaia', title:'Missa de Natal na Sé, vinho do Porto em Gaia e pôr do sol no Jardim do Morro', tags:['aprox. 5 km a pé','2 viagens Uber','Recomendação'],
+    stops:[
+     {t:'9:00',n:'Pequeno-almoço no alojamento',o:'',c:'',h:'Com Bolo-Rei comprado a 23/24'},
+     {t:'10:45',n:'Missa de Natal na Sé do Porto',a:'Terreiro da Sé, 8 min. a pé',o:'Missa aprox. 11:00',ot:PREV,c:'grátis',h:'Celebrada pelo Bispo · fora da missa não há visitas'},
+     {ride:true,t:'12:15',n:'Uber/Bolt Sé → Gaia (Cais)',c:'aprox. 5–8 € (feriado)',ct:EST,h:'Ou 15 min. a pé pelo tabuleiro inferior da ponte'},
+     {t:'12:30',n:'Piquenique / lanche no Cais de Gaia',o:'restaurantes raros',c:'',h:'Levar Bolo-Rei, fruta, queijo'},
+     {t:'13:30',n:'Taylor\'s Port Cellars',a:'Rua do Choupelo 250, Gaia',o:'segundo pesquisa 12–18h',ot:CHK,c:'aprox. 20–25 € p. p.',ct:EST,h:'Uma das poucas caves abertas',r:['+351 223 772 973','confirmar obrigatoriamente antes + reservar online']},
+     {t:'15:15',n:'WOW – Percurso de luzes',a:'Rua do Choupelo 39',o:'confirmar dia 25 (aberto em 2024)',ot:PREV,c:'luzes grátis',ct:OK,h:''},
+     {ride:true,t:'16:30',n:'Uber/Bolt WOW → Jardim do Morro',c:'aprox. 4–6 €',ct:EST,h:'Teleférico não funciona dia 25'},
+     {t:'16:45',n:'Jardim do Morro / Serra do Pilar – Pôr do sol',o:'sempre',c:'grátis',h:'17:11 · hora azul até às 17:42'},
+     {t:'17:45',n:'Descer a pé até ao Cais de Gaia e atravessar pelo tabuleiro inferior para a Ribeira',o:'sempre',c:'grátis',h:'Aprox. 20 min. · centro histórico iluminado à vossa frente'},
+     {t:'18:10',n:'Breve passeio pelo Cais da Ribeira',o:'',c:'grátis',h:'Já estão perto do restaurante'},
+     {dinner:true,t:'18:30',n:'🍽️ Taberna dos Carris (reservado)',a:'R. Nova da Alfândega 12 · 3 min. do Cais da Ribeira',o:'',c:'aprox. 25–30 € p. p.',ct:EST,h:'Polvo à lagareiro, Bacalhau com broa, Arroz de pato',r:['TheFork','contacto através da vossa reserva']},
+     {t:'20:45',n:'Passeio noturno pela Ribeira deserta → alojamento',o:'',c:'grátis',h:'7 min. a pé · muito romântico'}
+    ],
+    sum:'Entradas aprox. 20–25 € p. p. · Uber aprox. 9–14 € para dois ' + b(EST) + ' · Refeições à parte.'},
+  { name:'Rota 2 · Atlântico na Foz', title:'Torre dos Clérigos sobre a cidade vazia, depois ondas e farol na Foz do Douro', tags:['aprox. 5 km a pé','2 viagens Uber','com bom tempo'],
+    stops:[
+     {t:'9:30',n:'Pequeno-almoço: Alojamento ou Do Norte Café',a:'Rua do Almada 57',o:'Do Norte dia 25 incerto',ot:CHK,c:'aprox. 12–16 € p. p.',ct:EST,h:'Ligar antes ou preparar em casa'},
+     {t:'11:00',n:'Torre dos Clérigos',a:'Rua de São Filipe de Nery',o:'25.12. aprox. 11:00–19:00',ot:CHK,c:'aprox. 10 € p. p.',ct:EST,h:'Cidade vazia vista de cima',r:['+351 220 145 489','bilhete online']},
+     {ride:true,t:'12:15',n:'Uber/Bolt Clérigos → Pérgola da Foz',c:'aprox. 8–12 € (feriado)',ct:EST,h:'aprox. 15 min.'},
+     {t:'12:30',n:'Passeio marítimo até ao Farol de Felgueiras',a:'Av. do Brasil',o:'sempre',c:'grátis',h:'Ondas de inverno – levar corta-vento!'},
+     {t:'13:45',n:'Almoço/lanche na Foz',o:'poucos abertos',ot:CHK,c:'aprox. 20–35 € p. p.',ct:EST,h:'Reservar ou piquenique'},
+     {t:'15:00',n:'Jardim do Passeio Alegre & marginal até à foz do Douro',o:'sempre',c:'grátis',h:'Palmeiras, coretos'},
+     {t:'16:45',n:'Pôr do sol no Atlântico',o:'',c:'',h:'17:11'},
+     {ride:true,t:'17:30',n:'Uber/Bolt Foz → Alojamento',c:'aprox. 8–12 € (feriado)',ct:EST,h:'Contar com tempo de espera – pedir com antecedência!'},
+     {t:'17:50',n:'Refrescar-se rapidamente no alojamento',o:'',c:'',h:'Sair às 18:20'},
+     {dinner:true,t:'18:30',n:'🍽️ Taberna dos Carris (reservado)',a:'R. Nova da Alfândega 12 · 6–8 min. a pé',o:'',c:'aprox. 25–30 € p. p.',ct:EST,h:'Polvo à lagareiro, Bacalhau com broa',r:['TheFork','contacto através da vossa reserva']}
+    ],
+    sum:'Entradas aprox. 10 € p. p. · Uber aprox. 16–24 € para dois ' + b(EST) + ' · Refeições à parte.'},
+  { name:'Rota 3 · Calma & com chuva', title:'Dia lento no centro histórico: Missa, Clérigos, igrejas, pausa para Bolo-Rei', tags:['aprox. 3 km','ideal para chuva','sem Uber'],
+    stops:[
+     {t:'9:30',n:'Pequeno-almoço demorado no alojamento',o:'',c:'',h:''},
+     {t:'10:45',n:'Missa na Sé ou passeio Batalha → Capela das Almas',o:'Missa aprox. 11:00',ot:PREV,c:'grátis',h:'Fachadas de azulejos'},
+     {t:'12:30',n:'Torre & Igreja dos Clérigos (com presépio)',o:'aprox. 11:00–19:00',ot:CHK,c:'aprox. 10 € p. p.',ct:EST,h:'Bom programa interior se chover',r:['+351 220 145 489','bilhete online']},
+     {t:'13:30',n:'Almoço: Piquenique no alojamento ou restaurante de hotel',o:'reservar',c:'Brunch de hotel muitas vezes acima de 50 € p. p.',ct:PREV,h:''},
+     {t:'15:00',n:'Igreja do Carmo & Carmelitas (azulejos exteriores)',a:'Praça de Carlos Alberto',o:'exterior sempre',c:'grátis',h:'A „casa mais estreita“ entre elas'},
+     {t:'15:30',n:'Bolo-Rei + 10 Year Old Tawny no alojamento',o:'',c:'',h:'Ritual natalício português'},
+     {t:'16:50',n:'Miradouro da Vitória ou Passeio das Virtudes',o:'sempre',c:'grátis',h:'Pôr do sol 17:11'},
+     {t:'17:30',n:'Luzes: Árvore dos Aliados, São Bento, Rua das Flores',o:'',c:'grátis',h:'Passagem rápida pelo alojamento'},
+     {dinner:true,t:'18:30',n:'🍽️ Taberna dos Carris (reservado)',a:'R. Nova da Alfândega 12 · 6–8 min. a pé',o:'',c:'aprox. 25–30 € p. p.',ct:EST,h:'Aconchegante lá dentro se chover',r:['TheFork','contacto através da vossa reserva']}
+    ],
+    sum:'Entradas aprox. 10 € p. p. · não precisa de Uber · Refeições à parte.'}
+  ]},
+{ id:'d26', label:'Sáb 26.12. · Dia normal',
+  info:`<b>Sábado, quase tudo volta a abrir normalmente.</b> É o melhor dia para um passeio fora, cruzeiro no rio e Fado. À noite às 21:00 há <b>Spiritus Natalis</b> na Igreja dos Clérigos (quarteto de cordas + projeção 360°, 24 € ${b(OK)}). Um jantar livre ainda está em aberto – reservar jantar com Fado com antecedência.`,
+  routes:[
+  { name:'Rota 1 · Vale do Douro', title:'Passeio de um dia ao Pinhão: vinhas, prova numa quinta e Spiritus Natalis à noite', tags:['dia inteiro','Comboio + Uber','com bom tempo'],
+    stops:[
+     {ride:true,t:'aprox. 7:00',n:'Uber/Bolt Alojamento → Estação de São Bento',c:'aprox. 4–5 €',ct:EST,h:'Ou 5 min. a pé'},
+     {t:'aprox. 7:15',n:'Comboio Regional CP São Bento → Pinhão',o:'todo o ano, horários em cp.pt',ot:CHK,c:'aprox. 13 € p. p. por trajeto',ct:EST,h:'2h20–2h30 · sentar à direita = lado do rio · Uber até ao Pinhão seria aprox. 120–170 € por trajeto'},
+     {t:'aprox. 10:30',n:'Quinta do Bomfim – Visita guiada & Prova',a:'Largo do Videira, Pinhão (5 min. da estação)',o:'em dezembro geralmente diário, horário reduzido',ot:CHK,c:'aprox. 40 € p. p.',ct:EST,h:'Terraço com vista para o Douro',r:['+351 254 730 370','reservar antes · quintadobomfim@symington.com']},
+     {t:'13:00',n:'Almoço no Pinhão',o:'reservar',ot:CHK,c:'aprox. 20–35 € p. p.',ct:EST,h:''},
+     {t:'14:30',n:'Opcional: pequeno passeio de barco no Douro',o:'depende do tempo',ot:CHK,c:'aprox. 10–20 € p. p.',ct:EST,h:'Não se realiza em caso de cheias'},
+     {t:'aprox. 16:00',n:'Comboio de regresso ao Porto',o:'',c:'aprox. 13 € p. p.',ct:EST,h:'Chegada aprox. 18:30'},
+     {t:'19:30',n:'Jantar no centro histórico, ex. Cantina 32',a:'Rua das Flores 32',o:'',c:'aprox. 35–45 € p. p.',ct:EST,h:'Mesmo à porta de casa',r:['+351 22 203 9069','reservar']},
+     {t:'21:00',n:'Spiritus Natalis – Igreja dos Clérigos',a:'5 min. a pé',o:'21:00',ot:OK,c:'24 € p. p.',ct:OK,h:'Final romântico',r:['+351 220 145 489','reservar já online']}
+    ],
+    sum:'Comboio, Quinta, concerto aprox. 90–100 € p. p. ' + b(EST) + ' · Refeições à parte. <b>Mais cómodo:</b> tour guiada de dia inteiro ao Douro com recolha no Porto (2 quintas, barco, almoço), aprox. 90–130 € p. p. ' + b(EST) + '.'},
+  { name:'Rota 2 · Guimarães', title:'„Berço de Portugal“ medieval com mercado de Natal, à noite jantar com Fado', tags:['meio dia–dia inteiro','Uber ou Comboio','mesmo nublado'],
+    stops:[
+     {ride:true,t:'9:00',n:'Uber/Bolt Porto → Guimarães (aprox. 50 min.)',c:'aprox. 50–70 €',ct:EST,h:'Mais barato: comboio de São Bento aprox. 1h15, aprox. 3–4 € p. p. ' + b(EST)},
+     {t:'10:00',n:'Castelo de Guimarães',o:'confirmar horários',ot:CHK,c:'aprox. 2–5 € p. p.',ct:EST,h:'Castelo do século X'},
+     {t:'10:45',n:'Paço dos Duques de Bragança',o:'confirmar horários',ot:CHK,c:'aprox. 5 € p. p.',ct:EST,h:'Bilhete combinado com o castelo disponível'},
+     {t:'12:30',n:'Almoço no Largo da Oliveira / Praça de Santiago',o:'normal',c:'aprox. 15–30 € p. p.',ct:EST,h:'Praças medievais'},
+     {t:'14:00',n:'Mercado de Natal Jardim da Alameda + „Bosque Encantado“',o:'01.12.–03.01., aberto a 26',ot:OK,c:'grátis',h:'Novidade 2026: Bosque Encantado'},
+     {t:'15:30',n:'Opcional: Teleférico da Penha',o:'depende do tempo',ot:CHK,c:'aprox. 5–8 € p. p.',ct:EST,h:'Vista sobre o Minho'},
+     {ride:true,t:'17:00',n:'Uber/Bolt Guimarães → Porto',c:'aprox. 50–70 €',ct:EST,h:'Ou comboio'},
+     {t:'20:00',n:'Jantar com Fado Casa da Mariquinhas',a:'Rua de São Sebastião 25 (junto à Sé), 8 min. a pé',o:'Seg–Sáb a partir 20:00',ot:CHK,c:'a partir aprox. 45 € p. p. consumo mínimo',ct:EST,h:'A morada de Fado mais romântica',r:['+351 915 613 877','reservar já']}
+    ],
+    sum:'Entradas aprox. 10–15 € p. p. · Uber aprox. 100–140 € para dois (Comboio: aprox. 14 €) ' + b(EST) + ' · Jantar com Fado aprox. 50–70 € p. p. incl. vinho ' + b(EST) + '.'},
+  { name:'Rota 3 · Destaques do Porto & Fado', title:'Majestic, Bolhão, cruzeiro das 6 Pontes, pôr do sol e Fado ou concerto', tags:['aprox. 5 km','1–2 viagens Uber','alternativas de chuva'],
+    stops:[
+     {t:'9:15',n:'Pequeno-almoço Café Majestic',a:'Rua de Santa Catarina 112',o:'Seg–Sáb 9–23h',ot:PREV,c:'aprox. 15–25 € p. p.',ct:EST,h:'Ir cedo para evitar fila · fechado aos domingos!'},
+     {t:'10:30',n:'Mercado do Bolhão',a:'Rua Formosa',o:'Sáb aprox. 8–18h',ot:PREV,c:'grátis',h:'Petiscos, lembranças'},
+     {t:'11:30',n:'Livraria Lello (se não visitada a 24)',a:'Rua das Carmelitas 144',o:'normal',c:'15,95 € p. p.',ct:OK,h:'',r:['só online','livrarialello.pt']},
+     {t:'13:00',n:'Almoço: Taberna dos Mercadores',a:'Rua dos Mercadores 36 (Ribeira)',o:'Ter–Dom ao almoço',ot:CHK,c:'aprox. 30–45 € p. p.',ct:EST,h:'Minúscula, só aprox. 20 lugares',r:['+351 222 010 510','ligar apenas das 10:30–11:30']},
+     {t:'14:30',n:'Cruzeiro das „6 Pontes“ a partir do Cais da Ribeira',o:'Inverno aprox. 10:30–16:30',ot:PREV,c:'aprox. 15–18 € p. p.',ct:EST,h:'aprox. 50 min. · cancelado com chuva forte'},
+     {t:'14:30',n:'↳ Com chuva, em alternativa: Palácio da Bolsa',a:'Rua de Ferreira Borges',o:'visitas guiadas',ot:CHK,c:'aprox. 13 € p. p.',ct:EST,h:''},
+     {ride:true,t:'16:15',n:'Uber/Bolt Ribeira → Palácio de Cristal',c:'aprox. 5–7 €',ct:EST,h:'A subir – vale a pena'},
+     {t:'16:30',n:'Palácio de Cristal – Pôr do sol sobre o Douro',o:'Jardins durante o dia',c:'grátis',h:'aprox. 17:10'},
+     {t:'17:30',n:'Rua Miguel Bombarda (animada aos sábados)',a:'10 min. a pé',o:'lojas normais',c:'grátis',h:'Galerias, concept stores'},
+     {ride:true,t:'19:30',n:'Uber/Bolt de volta ao centro histórico',c:'aprox. 5–7 €',ct:EST,h:'Ou 15 min. a pé'},
+     {t:'20:00',n:'Jantar com Fado: Casa da Mariquinhas ou O Fado',a:'Rua de São Sebastião 25 / Largo de São João Novo 16',o:'Seg–Sáb a partir 20:00 / 20:30',ot:CHK,c:'aprox. 50–70 € p. p. incl. vinho',ct:EST,h:'',r:['+351 915 613 877','Mariquinhas · O Fado: +351 222 026 937']},
+     {t:'21:00',n:'↳ Em vez de Fado: Spiritus Natalis (24 €) ou Casa da Música (Budda Power Blues, 20 €)',o:'21:00',ot:OK,c:'20–24 € p. p.',ct:OK,h:'Casa da Música: Uber aprox. 7–9 € ' + b(EST),r:['+351 220 145 489','reservar Spiritus Natalis online']}
+    ],
+    sum:'Entradas aprox. 30–35 € p. p. · Uber aprox. 10–14 € para dois ' + b(EST) + ' · Noite 20–70 € p. p. · Refeições à parte.'}
+  ]}
+];
+
+// Links úteis por paragem (palavra-chave no nome da paragem → links)
+const LINKS=[
+ [/Confeitaria do Bolhão/,[['Info (Time Out: Bolo-Rei no Porto)','https://www.timeout.pt/porto/pt/compras/sitios-para-comprar-bolo-rei-no-porto']]],
+ [/Mercado do Bolhão/,[['Website','https://mercadobolhao.pt/']]],
+ [/São Bento/,[['Visit Porto','https://visitporto.travel/']]],
+ [/Sé do Porto|Missa na Sé|Missa do Galo/,[['Diocese do Porto (horários)','https://www.diocese-porto.pt/']]],
+ [/Casa Guedes/,[['Website','https://casaguedes.pt/']]],
+ [/Taylor/,[['Website & Bilhetes','https://www.taylor.pt/en/visit-taylors/port-cellars'],['Comprar bilhetes','https://www.taylor.pt/en/visit-taylors/book-your-tickets']]],
+ [/WOW/,[['Website WOW','https://wow.pt/'],['Natal no WOW (NiT)','https://www.nit.pt/fora-de-casa/na-cidade/o-natal-esta-a-chegar-ao-wow-com-mais-de-sete-quilometros-de-luzes-a-entrada-e-livre']]],
+ [/Casa Virtude/,[['Website','https://casavirtude.pt/']]],
+ [/Taberna dos Carris/,[['A vossa rota','https://maps.app.goo.gl/6ycmTiZc1PvkusuG9'],['TheFork','https://www.thefork.com/restaurant/taberna-dos-carris-r829482'],['Ementa','https://www.thefork.pt/restaurante/taberna-dos-carris-r829482/menu']]],
+ [/Lello/,[['Website & Bilhetes','https://www.livrarialello.pt/']]],
+ [/Clérigos(?!.*Spiritus)/,[['Website & Bilhetes','https://www.torredosclerigos.pt/en/'],['Preços dos bilhetes','https://www.torredosclerigos.pt/en/ticket-office/']]],
+ [/Spiritus Natalis/,[['Evento (Time Out)','https://www.timeout.pt/porto/pt/musica/spiritus-natalis-1'],['Bilhetes Clérigos','https://www.torredosclerigos.pt/en/ticket-office/']]],
+ [/Ferreira Borges/,[['Mercado de Natal (Visit Portugal)','https://www.visitportugal.com/en/node/525929']]],
+ [/Palácio da Bolsa/,[['Website','https://www.palaciodabolsa.com/']]],
+ [/Majestic/,[['Website & Ementa','https://www.cafemajestic.com/en/Majestic-Cafe/Menus.aspx']]],
+ [/Taberna dos Mercadores/,[['Time Out','https://www.timeout.com/porto/restaurants/taberna-dos-mercadores']]],
+ [/6 Pontes/,[['Douro Azul','https://www.douroazul.com/']]],
+ [/Casa da Mariquinhas/,[['Website','https://casadamariquinhas.pt/en/'],['Info (Oporto Fado)','https://oportofado.com/en/live-fado/fado-and-dinner/fado-houses/casa-da-mariquinhas/']]],
+ [/O Fado/,[['Website O Fado','https://www.ofado.com/']]],
+ [/Casa da Música/,[['Programação','https://casadamusica.com/']]],
+ [/Comboio Regional CP|Comboio de regresso|comboio/,[['Horários CP','https://www.cp.pt/']]],
+ [/Quinta do Bomfim/,[['Visit Portugal','https://www.visitportugal.com/en/node/403613']]],
+ [/Mercado de Natal Jardim da Alameda/,[['Mercado de Natal Guimarães','https://aromariadeportugal.pt/l/mercado-de-natal-de-guimaraes/']]],
+ [/Guimarães|Castelo de Guimarães|Paço dos Duques/,[['Visit Portugal','https://www.visitportugal.com/']]],
+ [/Cantina 32/,[['Visit Porto','https://visitporto.travel/']]],
+ [/Uber/,[['Uber','https://www.uber.com/pt/pt-pt/'],['Bolt','https://bolt.eu/pt-pt/cities/porto/']]]
+];
+function linksFor(s){
+  const out=[];const seen=new Set();
+  LINKS.forEach(([re,arr])=>{ if(re.test(s.n)) arr.forEach(([l,u])=>{ if(!seen.has(u)){seen.add(u);out.push(`<a href="${u}" target="_blank" rel="noopener">🔗 ${l}</a>`);} }); });
+  if(!s.ride && s.a!==undefined || (!s.ride && /Jardim|Passeio|Miradouro|Foz|Carmo|Palácio de Cristal|Bombarda|Batalha|Aliados|Ribeira|Gaia|Pinhão/.test(s.n))){
+    const q=encodeURIComponent((s.n.replace(/^[^A-Za-zÀ-ÿ]+/,'').replace(/\(.*?\)/g,'')+' '+(s.a||'')+' Porto').replace(/ · .*$/,''));
+    out.push(`<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">📍 Mapa</a>`);
+  }
+  return out.length?`<div class="links">${out.join('')}</div>`:'';
+}
+
+let cur={d:0,r:0};
+function render(){
+  const D=DAYS[cur.d], R=D.routes[cur.r];
+  document.getElementById('daynav').innerHTML=DAYS.map((d,i)=>`<button class="${i===cur.d?'active':''}" onclick="cur={d:${i},r:0};render()">${d.label}</button>`).join('');
+  document.getElementById('dayinfo').innerHTML=`<div class="dayinfo">${D.info}</div>`;
+  document.getElementById('routenav').innerHTML=D.routes.map((r,i)=>`<button class="${i===cur.r?'active':''}" onclick="cur.r=${i};render()">${r.name}</button>`).join('');
+  const rows=R.stops.map(s=>{
+    const cls=s.ride?'ride':(s.dinner?'dinner':'');
+    const name=(s.ride?'🚕 ':'')+`<b>${s.n}</b>`+(s.a?`<div class="addr">${s.a}</div>`:'');
+    const res=s.r?`<span class="res">📞 ${s.r[0].startsWith('+')?tel(s.r[0]):s.r[0]} – ${s.r[1]}</span>`:'';
+    return `<tr class="${cls}"><td class="t">${s.t}</td><td data-l="Paragem">${name}</td><td data-l="Horário">${s.o||'–'}${b(s.ot)}</td><td data-l="Custo">${s.c||'–'}${b(s.ct)}</td><td data-l="Nota">${s.h||''}${res}${linksFor(s)}</td></tr>`;
+  }).join('');
+  document.getElementById('route').innerHTML=`<div class="route"><h3>${R.title}</h3><div>${R.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <table><thead><tr><th>Hora</th><th>Paragem</th><th>Horário</th><th>Custo / Entrada</th><th>Nota & Reserva</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="sum"><b>Resumo de custos:</b> ${R.sum}</div></div>`;
+}
+render();
+// Vista de impressão: mostrar todas as rotas
+window.addEventListener('beforeprint',()=>{
+  let html='';const save={...cur};
+  DAYS.forEach((d,i)=>d.routes.forEach((r,j)=>{cur={d:i,r:j};render();html+=`<h2>${d.label} – ${r.name}</h2>`+document.getElementById('route').innerHTML;}));
+  cur=save;document.getElementById('route').innerHTML=html;
+});
+window.addEventListener('afterprint',render);
+</script>
+</body>
+</html>
